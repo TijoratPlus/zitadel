@@ -1,4 +1,4 @@
-import deepmerge from "deepmerge";
+import { mergeMessages } from "@/lib/server/merge-messages";
 import { isTijoratBrand } from "../config";
 import en from "./en.json";
 import ru from "./ru.json";
@@ -48,7 +48,7 @@ function withoutCustomised(overlay: Messages, stock: unknown, custom: unknown): 
  */
 export function getTijoratMessages(locale: string, stock: Messages = {}, custom: Messages = {}): Messages {
   const overlay = OVERLAYS[locale];
-  const tijorat = deepmerge(en.tijorat, overlay?.tijorat ?? {});
+  const tijorat = mergeMessages(en.tijorat, overlay?.tijorat);
   if (!isTijoratBrand() || !overlay) {
     return { tijorat };
   }

@@ -153,7 +153,8 @@
       "sessionNotValid": "Seans yaroqsiz",
       "passwordVerificationMissing": "Parol tasdiqlanmagan.",
       "passwordVerificationTooOld": "Parol tasdiqlanganiga ko‘p vaqt bo‘ldi. Parolni qayta kiriting.",
-      "passwordResetNotAllowed": "Parolni tiklash taqiqlangan. Batafsil ma’lumot uchun administratorga murojaat qiling."
+      "passwordResetNotAllowed": "Parolni tiklash taqiqlangan. Batafsil ma’lumot uchun administratorga murojaat qiling.",
+      "localAuthenticationNotAllowed": "Mahalliy autentifikatsiya taqiqlangan! Batafsil ma’lumot uchun administratorga murojaat qiling."
     }
   },
   "idp": {
@@ -247,7 +248,8 @@
       },
       "required": {
         "code": "Bu maydon to‘ldirilishi shart"
-      }
+      },
+      "resendCodeIn": "Kodni qayta yuborish ({seconds} s)"
     },
     "set": {
       "title": "Ikki bosqichli tasdiqlashni sozlash",
@@ -261,11 +263,22 @@
       },
       "required": {
         "code": "Bu maydon to‘ldirilishi shart"
-      }
+      },
+      "emailAddDescription": "Tasdiqlangan elektron pochtangizga yuboriladigan bir martalik koddan ikkinchi omil sifatida foydalaning.",
+      "smsAddDescription": "Tasdiqlangan telefon raqamingizga yuboriladigan bir martalik koddan ikkinchi omil sifatida foydalaning.",
+      "add": "Qo‘shish",
+      "emailAdded": "Elektron pochta orqali kod qo‘shildi.",
+      "smsAdded": "SMS orqali kod qo‘shildi."
     },
     "errors": {
       "couldNotRequestChallenge": "Bir martalik kodni so‘rab bo‘lmadi",
-      "couldNotVerifyCode": "Bir martalik kodni tasdiqlab bo‘lmadi"
+      "couldNotVerifyCode": "Bir martalik kodni tasdiqlab bo‘lmadi",
+      "couldNotGetSession": "Seansingizni yuklab bo‘lmadi. Iltimos, qaytadan kiring.",
+      "invalidMethod": "Bu ikkinchi omil qo‘llab-quvvatlanmaydi.",
+      "couldNotAddEmail": "Elektron pochta orqali kodni qo‘shib bo‘lmadi.",
+      "couldNotAddSms": "SMS orqali kodni qo‘shib bo‘lmadi.",
+      "emailNotVerified": "Elektron pochta orqali kodlarni qo‘shishdan oldin elektron pochta manzilingizni tasdiqlang.",
+      "phoneNotVerified": "SMS orqali kodlarni qo‘shishdan oldin telefon raqamingizni tasdiqlang."
     }
   },
   "passkey": {
@@ -359,7 +372,8 @@
       "couldNotCreateSession": "Seansni yaratib bo‘lmadi",
       "userNotFound": "Foydalanuvchi tizimda topilmadi",
       "couldNotLinkIDP": "Provayderni foydalanuvchiga bog‘lab bo‘lmadi",
-      "couldNotRegisterUser": "Foydalanuvchini ro‘yxatdan o‘tkazib bo‘lmadi"
+      "couldNotRegisterUser": "Foydalanuvchini ro‘yxatdan o‘tkazib bo‘lmadi",
+      "sessionMismatch": "Ro‘yxatdan o‘tish boshqa brauzerda boshlangan. Iltimos, identifikatsiya provayderingiz orqali qaytadan kiring."
     }
   },
   "invite": {
@@ -472,7 +486,17 @@
     "failedLoading": "Ma’lumotlarni yuklab bo‘lmadi. Qaytadan urinib ko‘ring.",
     "tryagain": "Qaytadan urinib ko‘ring",
     "couldNotContinueSession": "Seansni davom ettirib bo‘lmadi — foydalanuvchi ma’lumotlari yo‘q",
-    "couldNotClearSession": "Seansni tugatib bo‘lmadi. Qaytadan urinib ko‘ring."
+    "couldNotClearSession": "Seansni tugatib bo‘lmadi. Qaytadan urinib ko‘ring.",
+    "sessionResolution": {
+      "cookieMissing": "Davom etish uchun zarur brauzer seansi topilmadi. Kirishni qaytadan boshlang.",
+      "cookieInvalid": "Brauzer seansingiz endi yaroqsiz. Kirishni qaytadan boshlang.",
+      "entryNotFound": "Bu hisob uchun kirish seansi endi mavjud emas. Iltimos, qaytadan kiring.",
+      "sessionNotFound": "Bu kirish seansi tugagan yoki muddati o‘tgan. Iltimos, qaytadan kiring.",
+      "lookupFailed": "Kirish seansingizni tekshirib bo‘lmadi. Qaytadan urinib ko‘ring.",
+      "restart": "Kirishni qaytadan boshlash"
+    },
+    "secondFactorRequired": "Yangi autentifikatsiya usulini sozlash uchun avval ikkinchi omilni tasdiqlang.",
+    "authenticatorNotAllowed": "Bu autentifikatsiya usuli tashkilotingiz uchun ruxsat etilmagan."
   },
   "tijorat": {
     "brand": {

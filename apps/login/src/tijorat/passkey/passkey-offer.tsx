@@ -1,25 +1,22 @@
 "use client";
 
 import { Alert } from "@/components/alert";
-import { AutoSubmitForm } from "@/components/auto-submit-form";
 import { Spinner } from "@/components/spinner";
 import { Translated } from "@/components/translated";
 import { coerceToArrayBuffer, coerceToBase64Url } from "@/helpers/base64";
+import { registerPasskeyLink, verifyPasskeyRegistration } from "@/lib/actions/passkeys";
+import { continueAfterPasskeyOffer } from "@/lib/actions/tijorat-passkey";
 import { handleServerActionResponse } from "@/lib/client-utils";
-import { registerPasskeyLink, verifyPasskeyRegistration } from "@/lib/server/passkeys";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { TjButton } from "../ui/button";
-import { continueAfterPasskeyOffer } from "./actions";
 
 type Props = {
   sessionId: string;
   requestId?: string;
   organization?: string;
 };
-
-type SamlData = { url: string; fields: Record<string, string> };
 
 async function platformAuthenticatorAvailable(): Promise<boolean> {
   if (typeof window === "undefined" || !window.PublicKeyCredential) {
@@ -76,12 +73,11 @@ export function PasskeyOffer({ sessionId, requestId, organization }: Props) {
   const [checking, setChecking] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [samlData, setSamlData] = useState<SamlData | null>(null);
 
   const finish = useCallback(
     async (snooze: boolean) => {
       const response = await continueAfterPasskeyOffer({ sessionId, requestId, organization, snooze });
-      handleServerActionResponse(response, router, setSamlData, setError);
+      handleServerActionResponse(response, router, setError);
     },
     [sessionId, requestId, organization, router],
   );
@@ -148,7 +144,6 @@ export function PasskeyOffer({ sessionId, requestId, organization }: Props) {
           <Translated i18nKey="passkeyOffer.later" namespace="tijorat" />
         </TjButton>
       </div>
-      {samlData && <AutoSubmitForm url={samlData.url} fields={samlData.fields} />}
     </div>
   );
 }

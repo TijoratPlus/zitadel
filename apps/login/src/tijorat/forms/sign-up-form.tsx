@@ -1,13 +1,12 @@
 "use client";
 
 import { Alert } from "@/components/alert";
-import { AutoSubmitForm } from "@/components/auto-submit-form";
 import { PasswordComplexity } from "@/components/password-complexity";
 import { PrivacyPolicyCheckboxes } from "@/components/privacy-policy-checkboxes";
 import { Spinner } from "@/components/spinner";
 import { lowerCaseValidator, numberValidator, symbolValidator, upperCaseValidator } from "@/helpers/validators";
+import { registerUser } from "@/lib/actions/register";
 import { handleServerActionResponse } from "@/lib/client-utils";
-import { registerUser } from "@/lib/server/register";
 import { LegalAndSupportSettings } from "@zitadel/proto/zitadel/settings/v2/legal_settings_pb";
 import { PasswordComplexitySettings } from "@zitadel/proto/zitadel/settings/v2/password_settings_pb";
 import { useTranslations } from "next-intl";
@@ -72,7 +71,6 @@ export function TijoratSignUpForm({
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [samlData, setSamlData] = useState<{ url: string; fields: Record<string, string> } | null>(null);
   const [legalAccepted, setLegalAccepted] = useState(false);
 
   const password = watch("password");
@@ -96,7 +94,7 @@ export function TijoratSignUpForm({
         requestId,
         password: values.password,
       });
-      handleServerActionResponse(res, router, setSamlData, setError);
+      handleServerActionResponse(res, router, setError);
     } catch {
       setError(t("errors.couldNotRegisterUser"));
     } finally {
@@ -113,7 +111,6 @@ export function TijoratSignUpForm({
 
   return (
     <>
-      {samlData && <AutoSubmitForm url={samlData.url} fields={samlData.fields} />}
       <form className="flex flex-col gap-4" onSubmit={handleSubmit(submit)} noValidate>
         <div className="grid grid-cols-2 gap-3">
           <TjField

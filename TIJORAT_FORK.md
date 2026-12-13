@@ -11,6 +11,10 @@ Go-бэкенд (core) не меняется, поэтому core использ
    - `apps/login/src/app/(login)/passkey/offer/**` — страница, которой нет в upstream;
    - `apps/login/src/app/tijorat/**` — маршрут писем (`/tijorat/email`), которого нет в upstream;
    - `apps/login/src/app/(login)/account/**` — страница «Мой аккаунт» (`/account`), которой нет в upstream;
+   - `apps/login/src/lib/actions/tijorat-*.ts` — тонкие обёртки Server Actions форка. Upstream разрешает
+     `"use server"` только в `src/lib/actions/` (ESLint `login/module-boundaries`), а `next build` сверяет
+     опубликованные actions с `checks/server-actions.allowlist.json`. Сама логика остаётся в
+     `src/tijorat/**` и помечена `import "server-only"`;
    - `scripts/tijorat/**`, `.github/workflows/tijorat-*.yml`, этот файл.
 2. **В upstream-файлах — только короткие крючки** (1–5 строк), каждый помечен комментарием `TIJORAT`.
    Найти все: `git grep -n TIJORAT -- apps/login/src`.
@@ -23,19 +27,20 @@ Go-бэкенд (core) не меняется, поэтому core использ
 
 <!-- upstream-files:start -->
 
-| Файл                                            | Крючок                                                                           |
-| ----------------------------------------------- | -------------------------------------------------------------------------------- |
-| `apps/login/src/app/(login)/layout.tsx`         | При бренде отдаёт `TijoratRootLayout` (весь экран, Inter); favicon Tijorat+      |
-| `apps/login/src/app/(login)/loginname/page.tsx` | Вместо `UsernameForm` — `TijoratSignInForm` (логин и пароль на одном экране)     |
-| `apps/login/src/app/(login)/register/page.tsx`  | Вместо `RegisterForm` — `TijoratSignUpForm` (сразу пароль, без выбора метода)    |
-| `apps/login/src/components/dynamic-theme.tsx`   | Отдаёт разметку страниц `TijoratTheme` (бренд-панель, форма, языки)              |
-| `apps/login/src/helpers/colors.ts`              | Палитра Tijorat+ вместо стандартных цветов ZITADEL (`withTijoratColors`)         |
-| `apps/login/src/i18n/request.ts`                | Языки форка (`tijoratAllowedLanguages`) и тексты Tijorat+ (`getTijoratMessages`) |
-| `apps/login/src/lib/i18n.ts`                    | `LANGS` = en, ru, tg, uz при бренде (`TIJORAT_LANGS`)                            |
-| `apps/login/src/lib/server/password.ts`         | После входа по паролю предлагает passkey (`getPasskeyOfferRedirect`)             |
-| `apps/login/src/lib/server/register.ts`         | После регистрации предлагает passkey; сохраняет язык login как язык пользователя |
-| `apps/login/src/lib/zitadel.ts`                 | `addHumanUser` принимает `preferredLanguage` и кладёт его в профиль              |
-| `apps/login/src/proxy.ts`                       | Middleware пропускает `/tijorat/email`, как `/healthy` и `/ready`                |
+| Файл                                              | Крючок                                                                             |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `apps/login/checks/server-actions.allowlist.json` | Server Actions форка из `src/lib/actions/tijorat-*.ts` (иначе `next build` падает) |
+| `apps/login/src/app/(login)/layout.tsx`           | При бренде отдаёт `TijoratRootLayout` (весь экран, Inter); favicon Tijorat+        |
+| `apps/login/src/app/(login)/loginname/page.tsx`   | Вместо `UsernameForm` — `TijoratSignInForm` (логин и пароль на одном экране)       |
+| `apps/login/src/app/(login)/register/page.tsx`    | Вместо `RegisterForm` — `TijoratSignUpForm` (сразу пароль, без выбора метода)      |
+| `apps/login/src/components/dynamic-theme.tsx`     | Отдаёт разметку страниц `TijoratTheme` (бренд-панель, форма, языки)                |
+| `apps/login/src/helpers/colors.ts`                | Палитра Tijorat+ вместо стандартных цветов ZITADEL (`withTijoratColors`)           |
+| `apps/login/src/i18n/request.ts`                  | Языки форка (`tijoratAllowedLanguages`) и тексты Tijorat+ (`getTijoratMessages`)   |
+| `apps/login/src/lib/i18n.ts`                      | `LANGS` = en, ru, tg, uz при бренде (`TIJORAT_LANGS`)                              |
+| `apps/login/src/lib/actions/password.ts`          | После входа по паролю предлагает passkey (`getPasskeyOfferRedirect`)               |
+| `apps/login/src/lib/actions/register.ts`          | После регистрации предлагает passkey; сохраняет язык login как язык пользователя   |
+| `apps/login/src/lib/server/zitadel.ts`            | `addHumanUser` принимает `preferredLanguage`, иначе берёт язык login, как upstream |
+| `apps/login/src/proxy.ts`                         | Middleware пропускает `/tijorat/email`, как `/healthy` и `/ready`                  |
 
 <!-- upstream-files:end -->
 

@@ -1,4 +1,4 @@
-import { getLoginSettings, getPasswordComplexitySettings } from "@/lib/zitadel";
+import { getLoginSettings, getPasswordComplexitySettings } from "@/lib/server/zitadel";
 import { timestampDate } from "@zitadel/client";
 import { PasskeysType, SecondFactorType } from "@zitadel/proto/zitadel/settings/v2/login_settings_pb";
 import { AuthFactorState } from "@zitadel/proto/zitadel/user/v2/user_pb";

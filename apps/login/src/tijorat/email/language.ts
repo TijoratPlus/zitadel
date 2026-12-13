@@ -1,4 +1,4 @@
-import { getUserByID } from "@/lib/zitadel";
+import { getUserByID } from "@/lib/server/zitadel";
 import "server-only";
 
 /**

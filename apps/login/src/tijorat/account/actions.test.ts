@@ -21,21 +21,25 @@ vi.mock("./session", () => ({
   selfServices: () => ({ users, sessions }),
 }));
 const getAllSessionCookieIds = vi.fn();
-vi.mock("@/lib/cookies", () => ({
+vi.mock("@/lib/server/cookies", () => ({
   setLanguageCookie: vi.fn(),
   getAllSessionCookieIds: () => getAllSessionCookieIds(),
 }));
 const clearSession = vi.fn().mockResolvedValue(undefined);
 const updateOrCreateSession = vi.fn().mockResolvedValue({});
-vi.mock("@/lib/server/session", () => ({
+vi.mock("@/lib/actions/session", () => ({
   clearSession: (...a: unknown[]) => clearSession(...a),
   updateOrCreateSession: (...a: unknown[]) => updateOrCreateSession(...a),
+}));
+const setSessionAndUpdateCookie = vi.fn().mockResolvedValue({});
+vi.mock("@/lib/server/session-cookie", () => ({
+  setSessionAndUpdateCookie: (...a: unknown[]) => setSessionAndUpdateCookie(...a),
 }));
 vi.mock("@/lib/server/host", () => ({
   getPublicHost: () => "id.tijorat.plus",
   getPublicHostWithProtocol: () => "https://id.tijorat.plus",
 }));
-vi.mock("@/lib/zitadel", () => ({ getLoginSettings: vi.fn() }));
+vi.mock("@/lib/server/zitadel", () => ({ getLoginSettings: vi.fn() }));
 vi.mock("next/headers", () => ({ headers: vi.fn().mockResolvedValue(new Headers()) }));
 
 import * as actions from "./actions";
@@ -116,7 +120,19 @@ describe("account actions", () => {
       verification: { case: "currentPassword", value: "old" },
     });
     // the new password is checked into the session right away so the user stays signed in
-    expect(updateOrCreateSession.mock.calls[0][0].checks.password.password).toBe("New-Passw0rd!");
+    // (directly on the session: upstream's updateOrCreateSession drops password checks)
+    const [{ recentCookie, checks, lifetime }] = setSessionAndUpdateCookie.mock.calls[0];
+    expect(recentCookie.id).toBe("current");
+    expect(checks.password.password).toBe("New-Passw0rd!");
+    expect(lifetime.seconds).toBe(BigInt(60 * 60 * 24));
+    expect(updateOrCreateSession).not.toHaveBeenCalled();
+  });
+
+  it("re-authenticate with a password on the session itself, failing on a wrong one", async () => {
+    expect(await actions.reauthWithPassword("right")).toEqual({ ok: true, data: undefined });
+    expect(setSessionAndUpdateCookie.mock.calls[0][0].checks.password.password).toBe("right");
+    setSessionAndUpdateCookie.mockRejectedValueOnce(new Error("invalid password"));
+    expect(await actions.reauthWithPassword("wrong")).toEqual({ error: "wrongPassword" });
   });
 
   it("end every other session of the user but keep this one", async () => {

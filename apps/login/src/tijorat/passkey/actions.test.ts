@@ -13,24 +13,24 @@ vi.mock("next/headers", () => ({
   })),
 }));
 
-vi.mock("@/lib/service-url", () => ({
+vi.mock("@/lib/server/service-url", () => ({
   getServiceConfig: vi.fn(() => ({ serviceConfig: { baseUrl: "https://id.tijorat.plus" } })),
 }));
 
 const getSessionCookieById = vi.fn();
-vi.mock("@/lib/cookies", () => ({
+vi.mock("@/lib/server/cookies", () => ({
   getSessionCookieById: (...args: unknown[]) => getSessionCookieById(...args),
 }));
 
 const getSession = vi.fn();
 const getLoginSettings = vi.fn();
-vi.mock("@/lib/zitadel", () => ({
+vi.mock("@/lib/server/zitadel", () => ({
   getSession: (...args: unknown[]) => getSession(...args),
   getLoginSettings: (...args: unknown[]) => getLoginSettings(...args),
 }));
 
 const completeFlowOrGetUrl = vi.fn();
-vi.mock("@/lib/client", () => ({
+vi.mock("@/lib/actions/flow", () => ({
   completeFlowOrGetUrl: (...args: unknown[]) => completeFlowOrGetUrl(...args),
 }));
 

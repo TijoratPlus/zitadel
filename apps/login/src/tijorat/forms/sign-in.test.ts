@@ -5,8 +5,8 @@ const sendLoginname = vi.fn();
 const sendPassword = vi.fn();
 const resetPassword = vi.fn();
 
-vi.mock("@/lib/server/loginname", () => ({ sendLoginname: (...a: unknown[]) => sendLoginname(...a) }));
-vi.mock("@/lib/server/password", () => ({
+vi.mock("@/lib/actions/loginname", () => ({ sendLoginname: (...a: unknown[]) => sendLoginname(...a) }));
+vi.mock("@/lib/actions/password", () => ({
   sendPassword: (...a: unknown[]) => sendPassword(...a),
   resetPassword: (...a: unknown[]) => resetPassword(...a),
 }));

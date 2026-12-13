@@ -7,8 +7,8 @@ import { Skeleton } from "@/components/skeleton";
 import { ThemeProvider } from "@/components/theme-provider";
 import ThemeSwitch from "@/components/theme-switch";
 import { LANGS, getLanguage } from "@/lib/i18n";
-import { getServiceConfig } from "@/lib/service-url";
-import { getAllowedLanguages } from "@/lib/zitadel";
+import { getServiceConfig } from "@/lib/server/service-url";
+import { getAllowedLanguages } from "@/lib/server/zitadel";
 import { tijoratMetadata } from "@/tijorat/brand/metadata"; // TIJORAT
 import { TijoratRootLayout } from "@/tijorat/brand/tijorat-root-layout"; // TIJORAT
 import { isTijoratBrand } from "@/tijorat/config"; // TIJORAT

@@ -1,10 +1,10 @@
 "use client";
 
 import { Alert, AlertType } from "@/components/alert";
-import { AutoSubmitForm } from "@/components/auto-submit-form";
 import { Spinner } from "@/components/spinner";
+import { sendLoginname } from "@/lib/actions/loginname";
+import { requestPasswordReset, signInWithPassword } from "@/lib/actions/tijorat-sign-in";
 import { handleServerActionResponse } from "@/lib/client-utils";
-import { sendLoginname } from "@/lib/server/loginname";
 import { LoginSettings } from "@zitadel/proto/zitadel/settings/v2/login_settings_pb";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -12,7 +12,6 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { TjButton, TjLinkButton } from "../ui/button";
 import { TjField } from "../ui/field";
-import { requestPasswordReset, signInWithPassword } from "./sign-in";
 
 type Inputs = { loginName: string; password: string };
 
@@ -52,13 +51,12 @@ export function TijoratSignInForm({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
-  const [samlData, setSamlData] = useState<{ url: string; fields: Record<string, string> } | null>(null);
 
   // A login hint with submit=true keeps the upstream behaviour: identify the user right away.
   useEffect(() => {
     if (submit && loginName) {
       sendLoginname({ loginName, organization, defaultOrganization, requestId, suffix })
-        .then((res) => handleServerActionResponse(res, router, setSamlData, setError))
+        .then((res) => handleServerActionResponse(res, router, setError))
         .catch(() => setError(tLogin("errors.internalError")));
     }
   }, [submit, loginName, organization, defaultOrganization, requestId, suffix, router, tLogin]);
@@ -82,7 +80,7 @@ export function TijoratSignInForm({
         requestId,
         suffix,
       });
-      handleServerActionResponse(res, router, setSamlData, setError);
+      handleServerActionResponse(res, router, setError);
     } catch {
       setError(tLogin("errors.internalError"));
     } finally {
@@ -134,7 +132,6 @@ export function TijoratSignInForm({
 
   return (
     <>
-      {samlData && <AutoSubmitForm url={samlData.url} fields={samlData.fields} />}
       <form className="flex flex-col gap-4" onSubmit={handleSubmit(signIn)} noValidate>
         <TjField
           label={loginLabel}

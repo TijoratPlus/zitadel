@@ -7,7 +7,7 @@ const push = vi.fn();
 
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key, useLocale: () => "ru" }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push, refresh: vi.fn() }) }));
-vi.mock("@/lib/server/register", () => ({ registerUser: (...a: unknown[]) => registerUser(...a) }));
+vi.mock("@/lib/actions/register", () => ({ registerUser: (...a: unknown[]) => registerUser(...a) }));
 
 const complexity = {
   minLength: BigInt(8),

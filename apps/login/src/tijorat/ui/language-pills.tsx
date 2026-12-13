@@ -1,6 +1,6 @@
 "use client";
 
-import { setLanguageCookie } from "@/lib/cookies";
+import { setLanguageCookie } from "@/lib/actions/language";
 import { clsx } from "clsx";
 import { useLocale } from "next-intl";
 import { useRouter } from "next/navigation";

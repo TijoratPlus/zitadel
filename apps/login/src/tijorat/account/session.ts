@@ -1,7 +1,7 @@
-import { Cookie, getMostRecentSessionCookie } from "@/lib/cookies";
-import { getServiceConfig } from "@/lib/service-url";
-import { hasVerifiedPrimaryFactor } from "@/lib/session";
-import { createServerTransport, getSession, ServiceConfig } from "@/lib/zitadel";
+import { Cookie, getMostRecentSessionCookie } from "@/lib/server/cookies";
+import { getServiceConfig } from "@/lib/server/service-url";
+import { hasVerifiedPrimaryFactor } from "@/lib/server/session";
+import { createServerTransport, getSession, ServiceConfig } from "@/lib/server/zitadel";
 import { createSessionServiceClient, createUserServiceClient } from "@zitadel/client/v2";
 import { Session } from "@zitadel/proto/zitadel/session/v2/session_pb";
 import { headers } from "next/headers";

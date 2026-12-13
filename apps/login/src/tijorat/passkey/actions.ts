@@ -1,9 +1,10 @@
-"use server";
+// TIJORAT: implementation only; the Server Actions are the wrappers in src/lib/actions/tijorat-passkey.ts
+import "server-only";
 
-import { completeFlowOrGetUrl } from "@/lib/client";
-import { getSessionCookieById } from "@/lib/cookies";
-import { getServiceConfig } from "@/lib/service-url";
-import { getLoginSettings, getSession } from "@/lib/zitadel";
+import { completeFlowOrGetUrl } from "@/lib/actions/flow";
+import { getSessionCookieById } from "@/lib/server/cookies";
+import { getServiceConfig } from "@/lib/server/service-url";
+import { getLoginSettings, getSession } from "@/lib/server/zitadel";
 import { cookies, headers } from "next/headers";
 import { getSnoozedUserIds, PASSKEY_OFFER_SNOOZE_COOKIE } from "./offer";
 import { addSnoozedUserId, PASSKEY_OFFER_SNOOZE_DAYS } from "./offer-policy";

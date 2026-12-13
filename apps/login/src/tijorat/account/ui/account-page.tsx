@@ -1,6 +1,7 @@
 "use client";
 
 import ThemeSwitch from "@/components/theme-switch";
+import * as actions from "@/lib/actions/tijorat-account";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
 import { QRCodeSVG } from "qrcode.react";
@@ -10,7 +11,6 @@ import { TIJORAT_LANGS } from "../../i18n";
 import { TjButton, TjLinkButton } from "../../ui/button";
 import { TjField } from "../../ui/field";
 import { LanguagePills } from "../../ui/language-pills";
-import * as actions from "../actions";
 import { AccountData } from "../data";
 import { ActionResult } from "../errors";
 import { createCredential, getAssertion } from "../webauthn";

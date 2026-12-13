@@ -1,10 +1,12 @@
-"use server";
+// TIJORAT: implementation only; the Server Actions are the wrappers in src/lib/actions/tijorat-account.ts
+import "server-only";
 
-import { getAllSessionCookieIds, setLanguageCookie } from "@/lib/cookies";
+import { clearSession, updateOrCreateSession } from "@/lib/actions/session";
+import { getAllSessionCookieIds, setLanguageCookie } from "@/lib/server/cookies";
 import { getPublicHost, getPublicHostWithProtocol } from "@/lib/server/host";
-import { clearSession, updateOrCreateSession } from "@/lib/server/session";
-import { getLoginSettings } from "@/lib/zitadel";
-import { create, JsonObject } from "@zitadel/client";
+import { setSessionAndUpdateCookie } from "@/lib/server/session-cookie";
+import { getLoginSettings } from "@/lib/server/zitadel";
+import { create, Duration, JsonObject } from "@zitadel/client";
 import { RequestChallengesSchema, UserVerificationRequirement } from "@zitadel/proto/zitadel/session/v2/challenge_pb";
 import { ChecksSchema } from "@zitadel/proto/zitadel/session/v2/session_service_pb";
 import { headers } from "next/headers";
@@ -173,13 +175,7 @@ export async function changePassword(input: { currentPassword: string; newPasswo
     }
     // ZITADEL ends the session's password check on a change; check the new password right away
     // (or open a new session) so the user stays signed in, as the upstream change form does.
-    await updateOrCreateSession({
-      sessionId: ctx.cookie.id,
-      loginName: ctx.cookie.loginName,
-      organization: ctx.cookie.organization,
-      checks: create(ChecksSchema, { password: { password: input.newPassword } }),
-      lifetime: await checkLifetime(ctx, "password"),
-    }).catch(() => undefined);
+    await checkPasswordOnSession(ctx, input.newPassword).catch(() => undefined);
     return ok(undefined);
   });
 }
@@ -287,7 +283,6 @@ export async function finishTotp(code: string): Promise<ActionResult> {
     await updateOrCreateSession({
       sessionId: ctx.cookie.id,
       checks: create(ChecksSchema, { totp: { code: code.trim() } }),
-      lifetime: await checkLifetime(ctx, "webAuthN"),
     }).catch(() => undefined);
     return ok(undefined);
   });
@@ -331,18 +326,27 @@ export async function disableOtp(kind: OtpKind): Promise<ActionResult> {
 
 // ---- re-authentication ---------------------------------------------------------------------
 
-async function checkLifetime(ctx: AccountContext, kind: "password" | "webAuthN") {
+/**
+ * Checks a password on the signed-in session with the policy's password check lifetime.
+ * Upstream's updateOrCreateSession only forwards second factors and passkeys (it drops a password
+ * check without an error), so a password goes to the session directly. Second factors still go
+ * through updateOrCreateSession, which takes their lifetime from the policy itself.
+ */
+async function checkPasswordOnSession(ctx: AccountContext, password: string) {
   const settings = await getLoginSettings({ serviceConfig: ctx.serviceConfig, organization: ctx.cookie.organization });
-  return kind === "password" ? settings?.passwordCheckLifetime : settings?.multiFactorCheckLifetime;
+  const lifetime: Duration = settings?.passwordCheckLifetime?.seconds
+    ? settings.passwordCheckLifetime
+    : ({ seconds: BigInt(60 * 60 * 24), nanos: 0 } as Duration); // upstream's default in lib/actions/password.ts
+  return setSessionAndUpdateCookie({
+    recentCookie: ctx.cookie,
+    checks: create(ChecksSchema, { password: { password } }),
+    lifetime,
+  });
 }
 
 export async function reauthWithPassword(password: string): Promise<ActionResult> {
   return withAccount(async (ctx) => {
-    const result = await updateOrCreateSession({
-      sessionId: ctx.cookie.id,
-      checks: create(ChecksSchema, { password: { password } }),
-      lifetime: await checkLifetime(ctx, "password"),
-    }).catch(() => undefined);
+    const result = await checkPasswordOnSession(ctx, password).catch(() => undefined);
     return result && !("error" in result) ? ok(undefined) : { error: "wrongPassword" };
   });
 }
@@ -366,7 +370,6 @@ export async function finishReauthPasskey(assertion: JsonObject): Promise<Action
     const result = await updateOrCreateSession({
       sessionId: ctx.cookie.id,
       checks: create(ChecksSchema, { webAuthN: { credentialAssertionData: assertion } }),
-      lifetime: await checkLifetime(ctx, "webAuthN"),
     }).catch(() => undefined);
     return result && !("error" in result) ? ok(undefined) : { error: "cancelled" };
   });

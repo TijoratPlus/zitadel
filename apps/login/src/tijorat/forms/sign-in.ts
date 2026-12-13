@@ -1,7 +1,8 @@
-"use server";
+// TIJORAT: implementation only; the Server Actions are the wrappers in src/lib/actions/tijorat-sign-in.ts
+import "server-only";
 
-import { sendLoginname } from "@/lib/server/loginname";
-import { resetPassword, sendPassword } from "@/lib/server/password";
+import { sendLoginname } from "@/lib/actions/loginname";
+import { resetPassword, sendPassword } from "@/lib/actions/password";
 import { create } from "@zitadel/client";
 import { ChecksSchema } from "@zitadel/proto/zitadel/session/v2/session_service_pb";
 import { getTranslations } from "next-intl/server";

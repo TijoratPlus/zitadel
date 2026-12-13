@@ -19,7 +19,7 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ refresh, push: vi.fn() }),
 }));
 
-vi.mock("@/lib/cookies", () => ({
+vi.mock("@/lib/actions/language", () => ({
   setLanguageCookie: (...args: unknown[]) => setLanguageCookie(...args),
 }));
 
