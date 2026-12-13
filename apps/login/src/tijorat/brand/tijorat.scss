@@ -116,3 +116,25 @@
   outline: 2px solid var(--tj-focus);
   outline-offset: 2px;
 }
+
+// One-time code field (src/tijorat/ui/code-field.tsx): large, centred, spaced so a code is easy
+// to read back against the email or SMS.
+.tj-root .tj-code-field input.tj-code-input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) {
+  height: 56px;
+  padding: 0 12px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-transform: none;
+
+  &::placeholder {
+    letter-spacing: 0.3em;
+  }
+}
+
+// Inter from src/tijorat/brand/font.ts: core first, then the extended subsets for Tajik letters.
+html.tj-font {
+  font-family: var(--tj-font-core), var(--tj-font-extended), ui-sans-serif, system-ui, sans-serif;
+}

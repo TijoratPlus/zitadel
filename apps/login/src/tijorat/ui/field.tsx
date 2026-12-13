@@ -8,7 +8,7 @@ type Props = InputHTMLAttributes<HTMLInputElement> & {
   label: string;
   /** Rendered at the right end of the label row, e.g. a "Forgot password?" link. */
   labelAside?: ReactNode;
-  error?: string;
+  error?: ReactNode;
   /** For password fields: an eye button that shows or hides the typed password. */
   revealable?: boolean;
 };

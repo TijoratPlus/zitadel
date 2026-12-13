@@ -1,6 +1,8 @@
 "use client";
 
 import { getComponentRoundness } from "@/lib/theme";
+import { isTijoratBrand } from "@/tijorat/config"; // TIJORAT
+import { TijoratTextInput } from "@/tijorat/ui/text-input"; // TIJORAT
 import { CheckCircleIcon } from "@heroicons/react/24/solid";
 import { clsx } from "clsx";
 import { ChangeEvent, DetailedHTMLProps, forwardRef, InputHTMLAttributes, ReactNode } from "react";
@@ -55,6 +57,15 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
     },
     ref,
   ) => {
+    // TIJORAT: Tijorat+ field (code field, show/hide password); fields with a suffix or success note stay upstream
+    if (isTijoratBrand() && !suffix && !success) {
+      return (
+        <TijoratTextInput
+          ref={ref}
+          {...{ label, placeholder, defaultValue, required, error, disabled, onChange, onBlur, ...props }}
+        />
+      );
+    }
     // Use theme-based roundness if not explicitly provided
     const actualRoundness = roundness || getDefaultInputRoundness();
 

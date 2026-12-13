@@ -7,11 +7,15 @@ import { UNKNOWN_USER_ID } from "@/lib/constants";
 import { getServiceConfig } from "@/lib/server/service-url";
 import { loadMostRecentSession } from "@/lib/server/session";
 import { getBrandingSettings, getLoginSettings, getUserByID, searchUsers } from "@/lib/server/zitadel";
+import { isTijoratBrand } from "@/tijorat/config"; // TIJORAT
+import { TijoratVerifyForm } from "@/tijorat/forms/verify-form"; // TIJORAT
 import { LoginSettings } from "@zitadel/proto/zitadel/settings/v2/login_settings_pb";
 import { HumanUser, User } from "@zitadel/proto/zitadel/user/v2/user_pb";
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { headers } from "next/headers";
+
+const VerifyFormView = isTijoratBrand() ? TijoratVerifyForm : VerifyForm; // TIJORAT
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("verify");
@@ -145,7 +149,7 @@ export default async function Page(props: { searchParams: Promise<any> }) {
         )}
 
         {id && (
-          <VerifyForm
+          <VerifyFormView
             loginName={loginName}
             organization={organization}
             userId={id}

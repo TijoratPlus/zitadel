@@ -2,6 +2,8 @@ import { DynamicTheme } from "@/components/dynamic-theme";
 import { Translated } from "@/components/translated";
 import { getServiceConfig } from "@/lib/server/service-url";
 import { getBrandingSettings } from "@/lib/server/zitadel";
+import { isTijoratBrand } from "@/tijorat/config"; // TIJORAT
+import { TijoratNextStep } from "@/tijorat/status/next-step"; // TIJORAT
 import { headers } from "next/headers";
 
 export default async function Page(props: { searchParams: Promise<any> }) {
@@ -24,7 +26,7 @@ export default async function Page(props: { searchParams: Promise<any> }) {
           <Translated i18nKey="success.description" namespace="logout" />
         </p>
       </div>
-      <div className="w-full"></div>
+      <div className="w-full">{isTijoratBrand() && <TijoratNextStep after="signedOut" />}</div>
     </DynamicTheme>
   );
 }

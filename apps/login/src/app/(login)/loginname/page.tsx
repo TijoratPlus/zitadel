@@ -6,6 +6,7 @@ import { getServiceConfig } from "@/lib/server/service-url";
 import { getActiveIdentityProviders, getBrandingSettings, getDefaultOrg, getLoginSettings } from "@/lib/server/zitadel";
 import { isTijoratBrand } from "@/tijorat/config"; // TIJORAT
 import { TijoratSignInForm } from "@/tijorat/forms/sign-in-form"; // TIJORAT
+import { loadRecentAccounts } from "@/tijorat/recent/accounts"; // TIJORAT
 import { Organization } from "@zitadel/proto/zitadel/org/v2/org_pb";
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
@@ -75,6 +76,7 @@ export default async function Page(props: { searchParams: Promise<Record<string 
             suffix={orgDomain}
             submit={submit}
             allowRegister={!!loginSettings?.allowRegister}
+            recentAccounts={loginName ? [] : await loadRecentAccounts(serviceConfig, { requestId, organization })}
           />
         )}
         {loginSettings?.allowLocalAuthentication && !isTijoratBrand() && (

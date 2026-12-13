@@ -9,13 +9,70 @@
     "labels": {
       "loginname": "Email or username",
       "usernameOrEmail": "Email or username"
+    },
+    "errors": {
+      "internalError": "Something went wrong. Try again in a minute.",
+      "couldNotGetLoginSettings": "Sign-in is temporarily unavailable. Try again in a minute.",
+      "couldNotSearchUsers": "Sign-in is temporarily unavailable. Try again in a minute.",
+      "couldNotGetDomain": "Sign-in is temporarily unavailable. Try again in a minute.",
+      "couldNotGetHost": "Sign-in is temporarily unavailable. Try again in a minute.",
+      "couldNotStartIDPFlow": "Could not open the sign-in with that service. Try again or use your email.",
+      "moreThanOneUserFound": "Several accounts match. Enter your full email instead.",
+      "userNotFound": "No account with this email. Check it for typos or create an account.",
+      "couldNotCreateSession": "Could not sign you in. Try again in a minute.",
+      "initialUserNotSupported": "This account is not activated yet. Open the invitation email and follow its link.",
+      "localAuthenticationNotAllowed": "Sign-in with a password is turned off for this account. Ask your administrator.",
+      "passkeysNotAllowed": "Sign-in with a passkey is turned off for this account. Use your password.",
+      "couldNotFindIdentityProvider": "Could not open the sign-in with that service. Use your email.",
+      "userNotActive": "This account is blocked. Ask your administrator."
     }
   },
   "password": {
     "verify": {
       "title": "Enter your password",
       "description": "The password of your Tijorat+ account.",
-      "resetPassword": "Forgot password?"
+      "resetPassword": "Forgot password?",
+      "errors": {
+        "couldNotVerifyPassword": "Wrong password. Check the keyboard layout and Caps Lock.",
+        "couldNotResetPassword": "Could not send the reset email. Try again in a minute."
+      }
+    },
+    "set": {
+      "errors": {
+        "couldNotSetPassword": "Could not save the new password. Check the code and the password rules.",
+        "couldNotResetPassword": "Could not send a new code. Try again in a minute.",
+        "couldNotVerifyPassword": "The password is saved. Sign in with it now."
+      }
+    },
+    "change": {
+      "errors": {
+        "currentPasswordInvalid": "The current password is wrong.",
+        "couldNotChangePassword": "Could not change the password. Check the password rules and try again.",
+        "couldNotVerifyPassword": "The password is changed. Sign in with the new one.",
+        "unknownError": "Something went wrong. Try again in a minute."
+      }
+    },
+    "errors": {
+      "noHostFound": "Sign-in is temporarily unavailable. Try again in a minute.",
+      "couldNotSendResetLink": "Could not send the reset email. Try again in a minute.",
+      "couldNotCreateSessionForUser": "Could not sign you in. Try again in a minute.",
+      "couldNotVerifyPassword": "Wrong password. Check the keyboard layout and Caps Lock.",
+      "failedToAuthenticate": "Wrong password. Attempts used: {failedAttempts} of {maxPasswordAttempts}.{lockoutMessage}",
+      "failedToAuthenticateNoLimit": "Wrong password. Check the keyboard layout and Caps Lock.",
+      "accountLockedContactAdmin": " The account is now locked: reset the password or ask your administrator.",
+      "userNotFound": "No account with this email. Check it for typos or create an account.",
+      "initialUserNotSupported": "This account is not activated yet. Open the invitation email and follow its link.",
+      "userInitialStateNotSupported": "This account is not activated yet. Open the invitation email and follow its link.",
+      "codeOrVerificationRequired": "Enter the code from the email to continue.",
+      "verificationRequired": "Confirm it is you first: sign in again.",
+      "couldNotLoadSession": "Your sign-in session has ended. Start signing in again.",
+      "couldNotLoadAuthMethods": "Sign-in is temporarily unavailable. Try again in a minute.",
+      "failedPrecondition": "This step is not available right now. Start signing in again.",
+      "sessionNotValid": "Your sign-in session has ended. Start signing in again.",
+      "passwordVerificationMissing": "Enter your password again to continue.",
+      "passwordVerificationTooOld": "For your safety, enter your password again.",
+      "passwordResetNotAllowed": "Password reset is turned off for this account. Ask your administrator.",
+      "localAuthenticationNotAllowed": "Sign-in with a password is turned off for this account. Ask your administrator."
     }
   },
   "register": {
@@ -24,6 +81,13 @@
     "password": {
       "title": "Choose a password",
       "description": "You will use it to sign in to Tijorat+."
+    },
+    "errors": {
+      "couldNotCreateUser": "Could not create the account. Perhaps this email is already registered: try signing in.",
+      "couldNotCreateSession": "The account is created. Sign in with your email and password.",
+      "userNotFound": "The account is being created. Wait a few seconds and sign in.",
+      "couldNotLinkIDP": "The account is created, but the service could not be linked. Sign in with your email.",
+      "couldNotRegisterUser": "Could not create the account. Perhaps this email is already registered: try signing in."
     }
   },
   "signedin": {
@@ -189,6 +253,114 @@
         "security": "Security",
         "devices": "Devices"
       }
+    },
+    "verify": {
+      "sentTo": "We sent a code to <b>{email}</b>.",
+      "sentToAccount": "We sent a code to your account's email.",
+      "spamHint": "No email? Check the Spam folder.",
+      "submit": "Confirm",
+      "back": "Back",
+      "resend": "Send the code again",
+      "resendIn": "Send again in {seconds} s",
+      "resent": "A new code is on its way."
+    },
+    "nextStep": {
+      "signInAgain": "Sign in again",
+      "openAccount": "Open my account",
+      "signOut": "Sign out"
+    },
+    "errors": {
+      "sessionLost": "Your sign-in session has ended. Start signing in again.",
+      "wrongPassword": "Wrong password. Check the keyboard layout and Caps Lock.",
+      "unsafeRedirect": "The app sent a wrong return address. Open the app again and sign in from there.",
+      "returnFailed": "You are signed in, but we could not return you to the app. Open the app again.",
+      "tryAgain": "Something went wrong. Try again in a minute."
+    },
+    "recent": {
+      "title": "Sign in quickly",
+      "continueAs": "Continue as {name}",
+      "needsPassword": "enter the password",
+      "otherAccount": "or another account"
     }
+  },
+  "zitadel": {
+    "errors": {
+      "errorOccured": "Something went wrong. Try again in a minute.",
+      "multipleUsersFound": "Several accounts match. Enter your full email instead.",
+      "userNotFound": "No account with this email. Check it for typos or create an account."
+    }
+  },
+  "idp": {
+    "errors": {
+      "missingParameters": "The sign-in link is incomplete. Start signing in again.",
+      "missingIdpInfo": "The sign-in link is incomplete. Start signing in again.",
+      "idpNotFound": "This sign-in service is not available. Use your email.",
+      "linkingNotAllowed": "This service cannot be linked to your account. Sign in with your email.",
+      "linkingFailed": "Could not link the service to your account. Try again.",
+      "autoLinkingFailed": "Could not link the service to your account. Sign in with your email first.",
+      "userCreationFailed": "Could not create the account. Try again or register with your email.",
+      "orgResolutionFailed": "Could not create the account. Try again or register with your email.",
+      "sessionCreationFailed": "Could not sign you in. Start signing in again.",
+      "unknownError": "Something went wrong. Try again in a minute."
+    }
+  },
+  "otp": {
+    "errors": {
+      "couldNotRequestChallenge": "Could not send the code. Try again in a minute.",
+      "couldNotVerifyCode": "Wrong or expired code. Check it or request a new one.",
+      "couldNotGetSession": "Your sign-in session has ended. Start signing in again.",
+      "invalidMethod": "This way of confirming is not available. Choose another one.",
+      "couldNotAddEmail": "Could not turn on codes by email. Try again in a minute.",
+      "couldNotAddSms": "Could not turn on codes by SMS. Try again in a minute.",
+      "emailNotVerified": "Confirm your email first, then turn on codes by email.",
+      "phoneNotVerified": "Confirm your phone number first, then turn on codes by SMS."
+    }
+  },
+  "passkey": {
+    "verify": {
+      "errors": {
+        "couldNotRequestChallenge": "Could not start the passkey sign-in. Try again.",
+        "couldNotVerifyPasskey": "The passkey was not accepted. Try again or use your password.",
+        "noResponseReceived": "The device did not answer. Try again or use your password.",
+        "noRedirectProvided": "You are signed in, but we could not return you to the app. Open the app again.",
+        "couldNotRetrievePasskey": "The passkey was not found on this device. Use your password.",
+        "verificationCancelled": "Cancelled. Press the button again when you are ready.",
+        "verificationFailed": "The passkey was not accepted. Try again or use your password.",
+        "couldNotFindSession": "Your sign-in session has ended. Start signing in again.",
+        "couldNotUpdateSession": "Could not sign you in. Try again in a minute.",
+        "userNotFound": "No account with this email. Check it for typos or create an account.",
+        "couldNotDetermineRedirect": "You are signed in, but we could not return you to the app. Open the app again."
+      }
+    }
+  },
+  "verify": {
+    "errors": {
+      "couldNotResendEmail": "Could not send the email. Try again in a minute.",
+      "couldNotVerifyUser": "Wrong or expired code. Check it or request a new one.",
+      "couldNotVerifyInvite": "Wrong or expired code. Check it or request a new one.",
+      "couldNotVerifyEmail": "Wrong or expired code. Check it or request a new one.",
+      "couldNotVerify": "Wrong or expired code. Check it or request a new one.",
+      "couldNotLoadUser": "Could not find the account. Start signing in again.",
+      "couldNotLoadAuthenticators": "Sign-in is temporarily unavailable. Try again in a minute.",
+      "couldNotCreateSession": "Your email is confirmed. Sign in with your email and password.",
+      "noHostFound": "Sign-in is temporarily unavailable. Try again in a minute.",
+      "userAlreadyVerified": "Your email is already confirmed. Just sign in.",
+      "couldNotResendInvite": "Could not send the invitation. Try again in a minute.",
+      "inviteSendFailed": "Could not send the invitation. Try again in a minute.",
+      "emailSendFailed": "Could not send the email. Try again in a minute.",
+      "contextMissing": "Something went wrong. Start signing in again."
+    }
+  },
+  "error": {
+    "noUserCode": "Enter the code shown on your device.",
+    "noDeviceRequest": "This device request has expired. Start again on the device.",
+    "unknownContext": "We do not know which account to continue with. Start signing in again.",
+    "sessionExpired": "For your safety the session has ended. Sign in again.",
+    "failedLoading": "Could not load the page. Check your internet connection and try again.",
+    "tryagain": "Try again",
+    "couldNotContinueSession": "Your sign-in session has ended. Start signing in again.",
+    "couldNotClearSession": "Could not sign out. Try again.",
+    "secondFactorRequired": "Confirm the sign-in with your second factor first, then add a new way to sign in.",
+    "authenticatorNotAllowed": "This way of signing in is turned off for your organisation."
   }
 }

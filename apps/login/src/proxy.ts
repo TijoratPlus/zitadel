@@ -2,6 +2,7 @@ import { buildCSP } from "@/lib/server/csp";
 import { applyCustomHeaders } from "@/lib/server/custom-headers";
 import { createLogger } from "@/lib/server/logger";
 import { getServiceConfig } from "@/lib/server/service-url";
+import { recordFunnelView } from "@/tijorat/metrics/funnel"; // TIJORAT
 import { NextRequest, NextResponse } from "next/server";
 import { getIframeOrigins } from "./lib/server/security-settings";
 
@@ -29,6 +30,8 @@ export async function proxy(request: NextRequest) {
   if (skipPaths.includes(request.nextUrl.pathname)) {
     return NextResponse.next({ request: { headers: requestHeaders } });
   }
+
+  recordFunnelView(request); // TIJORAT: login funnel counter, see src/tijorat/metrics/funnel.ts
 
   const { serviceConfig } = getServiceConfig(request.headers);
   const { baseUrl, publicHost, instanceHost } = serviceConfig;

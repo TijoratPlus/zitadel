@@ -1,3 +1,5 @@
+import { isTijoratBrand } from "@/tijorat/config"; // TIJORAT
+import { TijoratAlert } from "@/tijorat/ui/alert"; // TIJORAT
 import { ExclamationTriangleIcon, InformationCircleIcon } from "@heroicons/react/24/outline";
 import { clsx } from "clsx";
 import { ReactNode } from "react";
@@ -19,6 +21,9 @@ const yellow =
 const neutral = "border-divider-light dark:border-divider-dark bg-black/5 text-gray-600 dark:bg-white/10 dark:text-gray-200";
 
 export function Alert({ children, type = AlertType.ALERT }: Props) {
+  if (isTijoratBrand()) {
+    return <TijoratAlert tone={type === AlertType.INFO ? "info" : "alert"}>{children}</TijoratAlert>; // TIJORAT
+  }
   return (
     <div
       className={clsx("flex scroll-px-40 flex-row items-center justify-center rounded-md border py-2 pr-2", {

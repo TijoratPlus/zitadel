@@ -27,20 +27,25 @@ Go-бэкенд (core) не меняется, поэтому core использ
 
 <!-- upstream-files:start -->
 
-| Файл                                              | Крючок                                                                             |
-| ------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `apps/login/checks/server-actions.allowlist.json` | Server Actions форка из `src/lib/actions/tijorat-*.ts` (иначе `next build` падает) |
-| `apps/login/src/app/(login)/layout.tsx`           | При бренде отдаёт `TijoratRootLayout` (весь экран, Inter); favicon Tijorat+        |
-| `apps/login/src/app/(login)/loginname/page.tsx`   | Вместо `UsernameForm` — `TijoratSignInForm` (логин и пароль на одном экране)       |
-| `apps/login/src/app/(login)/register/page.tsx`    | Вместо `RegisterForm` — `TijoratSignUpForm` (сразу пароль, без выбора метода)      |
-| `apps/login/src/components/dynamic-theme.tsx`     | Отдаёт разметку страниц `TijoratTheme` (бренд-панель, форма, языки)                |
-| `apps/login/src/helpers/colors.ts`                | Палитра Tijorat+ вместо стандартных цветов ZITADEL (`withTijoratColors`)           |
-| `apps/login/src/i18n/request.ts`                  | Языки форка (`tijoratAllowedLanguages`) и тексты Tijorat+ (`getTijoratMessages`)   |
-| `apps/login/src/lib/i18n.ts`                      | `LANGS` = en, ru, tg, uz при бренде (`TIJORAT_LANGS`)                              |
-| `apps/login/src/lib/actions/password.ts`          | После входа по паролю предлагает passkey (`getPasskeyOfferRedirect`)               |
-| `apps/login/src/lib/actions/register.ts`          | После регистрации предлагает passkey; сохраняет язык login как язык пользователя   |
-| `apps/login/src/lib/server/zitadel.ts`            | `addHumanUser` принимает `preferredLanguage`, иначе берёт язык login, как upstream |
-| `apps/login/src/proxy.ts`                         | Middleware пропускает `/tijorat/email`, как `/healthy` и `/ready`                  |
+| Файл                                              | Крючок                                                                                                |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `apps/login/checks/server-actions.allowlist.json` | Server Actions форка из `src/lib/actions/tijorat-*.ts` (иначе `next build` падает)                    |
+| `apps/login/src/app/(login)/layout.tsx`           | При бренде отдаёт `TijoratRootLayout` (весь экран, Inter); favicon Tijorat+                           |
+| `apps/login/src/app/(login)/loginname/page.tsx`   | Вместо `UsernameForm` — `TijoratSignInForm` (логин и пароль на одном экране, «Продолжить как …»)      |
+| `apps/login/src/app/(login)/logout/done/page.tsx` | После выхода — кнопка «Войти снова» (`TijoratNextStep`)                                               |
+| `apps/login/src/app/(login)/register/page.tsx`    | Вместо `RegisterForm` — `TijoratSignUpForm` (сразу пароль, без выбора метода)                         |
+| `apps/login/src/app/(login)/signedin/page.tsx`    | Без приложения для возврата — кнопки «Мой аккаунт» и «Выйти» (`TijoratNextStep`)                      |
+| `apps/login/src/app/(login)/verify/page.tsx`      | Вместо `VerifyForm` — `TijoratVerifyForm` (код, таймер повторной отправки)                            |
+| `apps/login/src/components/alert.tsx`             | При бренде — `TijoratAlert`: понятные тексты вместо технических ошибок                                |
+| `apps/login/src/components/dynamic-theme.tsx`     | Отдаёт разметку страниц `TijoratTheme` (бренд-панель, форма, языки)                                   |
+| `apps/login/src/components/input.tsx`             | При бренде — `TijoratTextInput`: поле кода, показ пароля (кроме полей с суффиксом)                    |
+| `apps/login/src/helpers/colors.ts`                | Палитра Tijorat+ вместо стандартных цветов ZITADEL (`withTijoratColors`)                              |
+| `apps/login/src/i18n/request.ts`                  | Языки форка (`tijoratAllowedLanguages`) и тексты Tijorat+ (`getTijoratMessages`)                      |
+| `apps/login/src/lib/actions/password.ts`          | После входа по паролю предлагает passkey (`getPasskeyOfferRedirect`)                                  |
+| `apps/login/src/lib/actions/register.ts`          | После регистрации предлагает passkey; сохраняет язык login как язык пользователя                      |
+| `apps/login/src/lib/i18n.ts`                      | `LANGS` = en, ru, tg, uz при бренде (`TIJORAT_LANGS`)                                                 |
+| `apps/login/src/lib/server/zitadel.ts`            | `addHumanUser` принимает `preferredLanguage`, иначе берёт язык login, как upstream                    |
+| `apps/login/src/proxy.ts`                         | Пропускает `/tijorat/email`, как `/healthy` и `/ready`; считает открытия экранов (`recordFunnelView`) |
 
 <!-- upstream-files:end -->
 
@@ -93,6 +98,54 @@ Go-бэкенд (core) не меняется, поэтому core использ
   API `GetHostedLoginTranslation` всегда возвращает полный набор стандартных текстов ZITADEL. Поэтому
   overlay применяется после него, но только к ключам, где API отдаёт стандартный текст. Если админ
   изменил текст через `SetHostedLoginTranslation`, остаётся его версия.
+
+### Удобство входа (при бренде)
+
+- **Поле кода** (`src/tijorat/ui/code-field.tsx`): одно поле с крупными символами для всех кодов —
+  подтверждение email, сброс пароля, OTP, приглашение. Подключается через `components/input.tsx` по
+  `autoComplete="one-time-code"`, поэтому работает и на upstream-экранах.
+  - Пробелы и дефисы из скопированного кода убираются.
+  - Вставленный или подставленный телефоном код сразу отправляет форму; при наборе вручную — нет.
+  - Длина не фиксирована: в ZITADEL коды email — 6 символов (буквы и цифры), OTP — 8 цифр, TOTP — 6.
+- **Подтверждение email** (`src/tijorat/forms/verify-form.tsx`): на какой адрес ушло письмо, подсказка
+  про спам, «Отправить снова» с таймером 60 секунд, кнопка «Назад».
+- **Показ пароля** (глаз) во всех полях пароля, включая смену и сброс.
+- **Понятные ошибки:**
+  - тексты ошибок upstream (`loginname.errors.*`, `password.errors.*`, `verify.errors.*`, `otp.errors.*`,
+    `passkey.verify.errors.*`, `idp.errors.*`, `register.errors.*`, `error.*`) переписаны в overlay
+    `src/tijorat/locales/*.json` на en/ru/tg/uz: что случилось и что делать;
+  - захардкоженные английские ошибки upstream («Could not get session cookie», «Unsafe redirect URI was
+    blocked» и т. п.) `TijoratAlert` сводит к пяти сообщениям (`src/tijorat/errors/humanize.ts`).
+    Неизвестный текст показывается как есть.
+- **«Продолжить как …»** на экране входа (`src/tijorat/recent`): до трёх аккаунтов из подписанного
+  cookie `sessions` этого браузера — тот же источник, что у upstream `/accounts`.
+  - Если на вход пришли напрямую, живая сессия завершает вход одним нажатием через штатный
+    `continueWithSession`.
+  - Если вход начало приложение (`requestId`), карточка только подставляет логин, и пароль нужно ввести.
+    Upstream приводит такой запрос на экран входа, только когда сессию нельзя просто переиспользовать
+    (`prompt=login`, `max_age`, другая организация), и один клик обошёл бы это требование.
+  - Закончившаяся сессия тоже подставляет логин и ставит курсор в пароль.
+  - Показываются только аккаунты организации из запроса, если она задана.
+  - Блок не показывается, если приложение передало `login_hint`.
+  - Входа по passkey без логина (discoverable credentials) нет: login ZITADEL всегда сначала ищет
+    пользователя по логину.
+- **Следующий шаг** на `/signedin` и `/logout/done` (`src/tijorat/status/next-step.tsx`): вместо пустой
+  страницы — «Мой аккаунт» / «Выйти» или «Войти снова».
+- **Шрифт:** Inter разделён на две части (`src/tijorat/brand/font.ts`). Латиница и кириллица
+  загружаются сразу, `latin-ext` и `cyrillic-ext` (таджикские буквы) — только когда они есть на
+  странице. Экран входа загружает 5 файлов шрифтов (~106 КБ) вместо 7 (~213 КБ). Оставшиеся ~39 КБ —
+  Lato из upstream `layout.tsx`, который `next/font` подгружает всегда; убрать его можно только
+  правкой upstream-файла.
+- **Воронка входа** (`src/tijorat/metrics/funnel.ts`): счётчик OpenTelemetry
+  `tijorat_login_step_views_total{step}` — сколько раз открывали каждый экран (`start`, `signIn`,
+  `password`, `verifyEmail`, `otp`, `mfa`, `passkeyOffer`, `signedIn`, …), без prefetch. Экспортируется
+  вместе с upstream `login_auth_*` (переменная `OTEL_METRICS_EXPORTER`, например `prometheus`). Где
+  уходят люди, видно по соотношению соседних шагов, например:
+
+  ```promql
+  sum(rate(tijorat_login_step_views_total{step="signedIn"}[1d]))
+    / sum(rate(tijorat_login_step_views_total{step="signIn"}[1d]))
+  ```
 
 ### Предложение passkey (`TIJORAT_PASSKEY_OFFER=true`)
 

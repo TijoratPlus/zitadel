@@ -7,6 +7,8 @@ import { resolveRedirectUri } from "@/lib/server/next-url";
 import { getServiceConfig } from "@/lib/server/service-url";
 import { loadMostRecentSession, loadSessionById } from "@/lib/server/session";
 import { getBrandingSettings, getLoginSettings } from "@/lib/server/zitadel";
+import { isTijoratBrand } from "@/tijorat/config"; // TIJORAT
+import { TijoratNextStep } from "@/tijorat/status/next-step"; // TIJORAT
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { headers } from "next/headers";
@@ -68,6 +70,9 @@ export default async function Page(props: { searchParams: Promise<any> }) {
           </Alert>
         )}
 
+        {isTijoratBrand() && (!redirectUri || isSamePage) && !requestId?.startsWith("device_") && (
+          <TijoratNextStep after="signedIn" />
+        )}
         {redirectUri && !isSamePage && (
           <div className="mt-8 flex w-full flex-row items-center">
             <span className="flex-grow"></span>

@@ -37,27 +37,27 @@
       "loginName": "Bu maydon to‘ldirilishi shart"
     },
     "errors": {
-      "internalError": "Ichki xatolik yuz berdi",
-      "couldNotGetLoginSettings": "Kirish sozlamalarini olib bo‘lmadi",
-      "couldNotSearchUsers": "Foydalanuvchilarni qidirib bo‘lmadi",
-      "couldNotGetDomain": "Domenni olib bo‘lmadi",
-      "couldNotGetHost": "Xostni olib bo‘lmadi",
-      "couldNotStartIDPFlow": "Provayder orqali kirishni boshlab bo‘lmadi",
-      "moreThanOneUserFound": "Bir nechta foydalanuvchi topildi. Aniqroq ma’lumot kiriting.",
-      "userNotFound": "Foydalanuvchi tizimda topilmadi",
-      "couldNotCreateSession": "Foydalanuvchi seansini yaratib bo‘lmadi",
-      "initialUserNotSupported": "Boshlang‘ich foydalanuvchi qo‘llab-quvvatlanmaydi",
-      "localAuthenticationNotAllowed": "Parol bilan kirish taqiqlangan. Batafsil ma’lumot uchun administratorga murojaat qiling.",
-      "passkeysNotAllowed": "Kirish kalitlari (passkey) taqiqlangan. Batafsil ma’lumot uchun administratorga murojaat qiling.",
-      "couldNotFindIdentityProvider": "Identifikatsiya provayderi topilmadi.",
-      "userNotActive": "Foydalanuvchi faol emas. Batafsil ma’lumot uchun administratorga murojaat qiling."
+      "internalError": "Nimadir noto‘g‘ri ketdi. Bir daqiqadan keyin qayta urinib ko‘ring.",
+      "couldNotGetLoginSettings": "Kirish vaqtincha ishlamayapti. Bir daqiqadan keyin urinib ko‘ring.",
+      "couldNotSearchUsers": "Kirish vaqtincha ishlamayapti. Bir daqiqadan keyin urinib ko‘ring.",
+      "couldNotGetDomain": "Kirish vaqtincha ishlamayapti. Bir daqiqadan keyin urinib ko‘ring.",
+      "couldNotGetHost": "Kirish vaqtincha ishlamayapti. Bir daqiqadan keyin urinib ko‘ring.",
+      "couldNotStartIDPFlow": "Bu xizmat orqali kirishni ochib bo‘lmadi. Qayta urinib ko‘ring yoki email bilan kiring.",
+      "moreThanOneUserFound": "Bir nechta hisob mos keldi. Emailni to‘liq kiriting.",
+      "userNotFound": "Bu email bilan hisob yo‘q. Manzilni xatolarga tekshiring yoki hisob yarating.",
+      "couldNotCreateSession": "Kirib bo‘lmadi. Bir daqiqadan keyin qayta urinib ko‘ring.",
+      "initialUserNotSupported": "Hisob hali faollashtirilmagan. Taklif xatini oching va havolaga o‘ting.",
+      "localAuthenticationNotAllowed": "Bu hisob uchun parol bilan kirish o‘chirilgan. Administratorga murojaat qiling.",
+      "passkeysNotAllowed": "Bu hisob uchun kirish kaliti bilan kirish o‘chirilgan. Parol bilan kiring.",
+      "couldNotFindIdentityProvider": "Bu xizmat orqali kirishni ochib bo‘lmadi. Email bilan kiring.",
+      "userNotActive": "Hisob bloklangan. Administratorga murojaat qiling."
     }
   },
   "zitadel": {
     "errors": {
-      "errorOccured": "Xatolik yuz berdi",
-      "multipleUsersFound": "Bir nechta foydalanuvchi topildi",
-      "userNotFound": "Foydalanuvchi tizimda topilmadi"
+      "errorOccured": "Nimadir noto‘g‘ri ketdi. Bir daqiqadan keyin qayta urinib ko‘ring.",
+      "multipleUsersFound": "Bir nechta hisob mos keldi. Emailni to‘liq kiriting.",
+      "userNotFound": "Bu email bilan hisob yo‘q. Manzilni xatolarga tekshiring yoki hisob yarating."
     }
   },
   "password": {
@@ -73,8 +73,8 @@
         "password": "Bu maydon to‘ldirilishi shart"
       },
       "errors": {
-        "couldNotVerifyPassword": "Parolni tasdiqlab bo‘lmadi",
-        "couldNotResetPassword": "Parolni tiklab bo‘lmadi"
+        "couldNotVerifyPassword": "Parol noto‘g‘ri. Klaviatura tilini va Caps Lock’ni tekshiring.",
+        "couldNotResetPassword": "Tiklash xatini yuborib bo‘lmadi. Bir daqiqadan keyin urinib ko‘ring."
       },
       "info": {
         "passwordResetSent": "Parolni tiklash havolasi yuborildi. Elektron pochtangizni tekshiring"
@@ -98,9 +98,9 @@
         "confirmPassword": "Bu maydon to‘ldirilishi shart"
       },
       "errors": {
-        "couldNotSetPassword": "Parolni o‘rnatib bo‘lmadi",
-        "couldNotResetPassword": "Parolni tiklab bo‘lmadi",
-        "couldNotVerifyPassword": "Parolni tasdiqlab bo‘lmadi"
+        "couldNotSetPassword": "Yangi parolni saqlab bo‘lmadi. Kodni va parol talablarini tekshiring.",
+        "couldNotResetPassword": "Yangi kodni yuborib bo‘lmadi. Bir daqiqadan keyin urinib ko‘ring.",
+        "couldNotVerifyPassword": "Parol saqlandi. Endi u bilan kiring."
       }
     },
     "change": {
@@ -119,9 +119,9 @@
       },
       "errors": {
         "currentPasswordInvalid": "Joriy parol noto‘g‘ri.",
-        "couldNotChangePassword": "Parolni o‘zgartirib bo‘lmadi",
-        "couldNotVerifyPassword": "Parolni tasdiqlab bo‘lmadi",
-        "unknownError": "Noma’lum xatolik"
+        "couldNotChangePassword": "Parolni o‘zgartirib bo‘lmadi. Parol talablarini tekshirib, qayta urinib ko‘ring.",
+        "couldNotVerifyPassword": "Parol o‘zgartirildi. Yangi parol bilan kiring.",
+        "unknownError": "Nimadir noto‘g‘ri ketdi. Bir daqiqadan keyin qayta urinib ko‘ring."
       }
     },
     "complexity": {
@@ -135,26 +135,26 @@
       "doesNotMatch": "Mos kelmaydi"
     },
     "errors": {
-      "noHostFound": "Xost topilmadi",
-      "couldNotSendResetLink": "Parolni tiklash havolasini yuborib bo‘lmadi",
-      "couldNotCreateSessionForUser": "Foydalanuvchi seansini yaratib bo‘lmadi",
-      "couldNotVerifyPassword": "Parolni tasdiqlab bo‘lmadi",
-      "failedToAuthenticate": "Kirib bo‘lmadi. Siz {maxPasswordAttempts} ta urinishdan {failedAttempts} tasini ishlatdingiz.{lockoutMessage}",
-      "failedToAuthenticateNoLimit": "Kirib bo‘lmadi.",
-      "accountLockedContactAdmin": " Hisobni blokdan chiqarish uchun administratorga murojaat qiling",
-      "userNotFound": "Foydalanuvchi tizimda topilmadi",
-      "initialUserNotSupported": "Boshlang‘ich foydalanuvchi qo‘llab-quvvatlanmaydi",
-      "userInitialStateNotSupported": "Foydalanuvchining boshlang‘ich holati qo‘llab-quvvatlanmaydi",
-      "codeOrVerificationRequired": "Kodni kiriting yoki foydalanuvchi tasdiqlashidan o‘ting",
-      "verificationRequired": "Foydalanuvchini tasdiqlash talab qilinadi",
-      "couldNotLoadSession": "Seansni yuklab bo‘lmadi",
-      "couldNotLoadAuthMethods": "Kirish usullarini yuklab bo‘lmadi",
-      "failedPrecondition": "Zarur shart bajarilmadi",
-      "sessionNotValid": "Seans yaroqsiz",
-      "passwordVerificationMissing": "Parol tasdiqlanmagan.",
-      "passwordVerificationTooOld": "Parol tasdiqlanganiga ko‘p vaqt bo‘ldi. Parolni qayta kiriting.",
-      "passwordResetNotAllowed": "Parolni tiklash taqiqlangan. Batafsil ma’lumot uchun administratorga murojaat qiling.",
-      "localAuthenticationNotAllowed": "Mahalliy autentifikatsiya taqiqlangan! Batafsil ma’lumot uchun administratorga murojaat qiling."
+      "noHostFound": "Kirish vaqtincha ishlamayapti. Bir daqiqadan keyin urinib ko‘ring.",
+      "couldNotSendResetLink": "Tiklash xatini yuborib bo‘lmadi. Bir daqiqadan keyin urinib ko‘ring.",
+      "couldNotCreateSessionForUser": "Kirib bo‘lmadi. Bir daqiqadan keyin qayta urinib ko‘ring.",
+      "couldNotVerifyPassword": "Parol noto‘g‘ri. Klaviatura tilini va Caps Lock’ni tekshiring.",
+      "failedToAuthenticate": "Parol noto‘g‘ri. Urinishlar: {maxPasswordAttempts} tadan {failedAttempts} tasi ishlatildi.{lockoutMessage}",
+      "failedToAuthenticateNoLimit": "Parol noto‘g‘ri. Klaviatura tilini va Caps Lock’ni tekshiring.",
+      "accountLockedContactAdmin": " Hisob bloklandi: parolni tiklang yoki administratorga murojaat qiling.",
+      "userNotFound": "Bu email bilan hisob yo‘q. Manzilni xatolarga tekshiring yoki hisob yarating.",
+      "initialUserNotSupported": "Hisob hali faollashtirilmagan. Taklif xatini oching va havolaga o‘ting.",
+      "userInitialStateNotSupported": "Hisob hali faollashtirilmagan. Taklif xatini oching va havolaga o‘ting.",
+      "codeOrVerificationRequired": "Davom etish uchun xatdagi kodni kiriting.",
+      "verificationRequired": "Avval bu siz ekaningizni tasdiqlang: qaytadan kiring.",
+      "couldNotLoadSession": "Kirish seansi tugadi. Kirishni qaytadan boshlang.",
+      "couldNotLoadAuthMethods": "Kirish vaqtincha ishlamayapti. Bir daqiqadan keyin urinib ko‘ring.",
+      "failedPrecondition": "Bu qadam hozir mavjud emas. Kirishni qaytadan boshlang.",
+      "sessionNotValid": "Kirish seansi tugadi. Kirishni qaytadan boshlang.",
+      "passwordVerificationMissing": "Davom etish uchun parolni qayta kiriting.",
+      "passwordVerificationTooOld": "Xavfsizlik uchun parolni qayta kiriting.",
+      "passwordResetNotAllowed": "Bu hisob uchun parolni tiklash o‘chirilgan. Administratorga murojaat qiling.",
+      "localAuthenticationNotAllowed": "Bu hisob uchun parol bilan kirish o‘chirilgan. Administratorga murojaat qiling."
     }
   },
   "idp": {
@@ -197,16 +197,16 @@
       "unexpectedError": "Kutilmagan xatolik yuz berdi"
     },
     "errors": {
-      "missingParameters": "Zarur parametrlar yetishmayapti",
-      "missingIdpInfo": "Provayder ma’lumotlari yetishmayapti",
-      "idpNotFound": "Identifikatsiya provayderi topilmadi",
-      "linkingNotAllowed": "Bu provayderga bog‘lash taqiqlangan",
-      "linkingFailed": "Provayderni hisobga bog‘lab bo‘lmadi",
-      "autoLinkingFailed": "Hisobni avtomatik bog‘lab bo‘lmadi",
-      "userCreationFailed": "Foydalanuvchi hisobini yaratib bo‘lmadi",
-      "orgResolutionFailed": "Ro‘yxatdan o‘tish uchun tashkilotni aniqlab bo‘lmadi",
-      "sessionCreationFailed": "Seans yaratilmadi yoki yo‘naltirish aniqlanmadi",
-      "unknownError": "Noma’lum xatolik yuz berdi"
+      "missingParameters": "Kirish havolasi to‘liq emas. Kirishni qaytadan boshlang.",
+      "missingIdpInfo": "Kirish havolasi to‘liq emas. Kirishni qaytadan boshlang.",
+      "idpNotFound": "Bu kirish xizmati mavjud emas. Email bilan kiring.",
+      "linkingNotAllowed": "Bu xizmatni hisobga ulab bo‘lmaydi. Email bilan kiring.",
+      "linkingFailed": "Xizmatni hisobga ulab bo‘lmadi. Qayta urinib ko‘ring.",
+      "autoLinkingFailed": "Xizmatni hisobga ulab bo‘lmadi. Avval email bilan kiring.",
+      "userCreationFailed": "Hisob yaratib bo‘lmadi. Qayta urinib ko‘ring yoki email bilan ro‘yxatdan o‘ting.",
+      "orgResolutionFailed": "Hisob yaratib bo‘lmadi. Qayta urinib ko‘ring yoki email bilan ro‘yxatdan o‘ting.",
+      "sessionCreationFailed": "Kirib bo‘lmadi. Kirishni qaytadan boshlang.",
+      "unknownError": "Nimadir noto‘g‘ri ketdi. Bir daqiqadan keyin qayta urinib ko‘ring."
     }
   },
   "ldap": {
@@ -271,14 +271,14 @@
       "smsAdded": "SMS orqali kod qo‘shildi."
     },
     "errors": {
-      "couldNotRequestChallenge": "Bir martalik kodni so‘rab bo‘lmadi",
-      "couldNotVerifyCode": "Bir martalik kodni tasdiqlab bo‘lmadi",
-      "couldNotGetSession": "Seansingizni yuklab bo‘lmadi. Iltimos, qaytadan kiring.",
-      "invalidMethod": "Bu ikkinchi omil qo‘llab-quvvatlanmaydi.",
-      "couldNotAddEmail": "Elektron pochta orqali kodni qo‘shib bo‘lmadi.",
-      "couldNotAddSms": "SMS orqali kodni qo‘shib bo‘lmadi.",
-      "emailNotVerified": "Elektron pochta orqali kodlarni qo‘shishdan oldin elektron pochta manzilingizni tasdiqlang.",
-      "phoneNotVerified": "SMS orqali kodlarni qo‘shishdan oldin telefon raqamingizni tasdiqlang."
+      "couldNotRequestChallenge": "Kodni yuborib bo‘lmadi. Bir daqiqadan keyin urinib ko‘ring.",
+      "couldNotVerifyCode": "Kod noto‘g‘ri yoki eskirgan. Uni tekshiring yoki yangisini so‘rang.",
+      "couldNotGetSession": "Kirish seansi tugadi. Kirishni qaytadan boshlang.",
+      "invalidMethod": "Bu tasdiqlash usuli mavjud emas. Boshqasini tanlang.",
+      "couldNotAddEmail": "Email orqali kodlarni yoqib bo‘lmadi. Bir daqiqadan keyin urinib ko‘ring.",
+      "couldNotAddSms": "SMS orqali kodlarni yoqib bo‘lmadi. Bir daqiqadan keyin urinib ko‘ring.",
+      "emailNotVerified": "Avval emailni tasdiqlang, keyin email orqali kodlarni yoqing.",
+      "phoneNotVerified": "Avval telefon raqamini tasdiqlang, keyin SMS orqali kodlarni yoqing."
     }
   },
   "passkey": {
@@ -288,17 +288,17 @@
       "usePassword": "Parol bilan kirish",
       "submit": "Davom etish",
       "errors": {
-        "couldNotRequestChallenge": "Passkey so‘rovini bajarib bo‘lmadi",
-        "couldNotVerifyPasskey": "Passkeyni tasdiqlab bo‘lmadi",
-        "noResponseReceived": "Passkey tasdiqlanmadi — javob olinmadi",
-        "noRedirectProvided": "Passkey tasdiqlandi, lekin yo‘naltirish aniqlanmadi",
-        "couldNotRetrievePasskey": "Passkeyni olishda xatolik yuz berdi",
-        "verificationCancelled": "Passkey tasdiqlash bekor qilindi",
-        "verificationFailed": "Passkeyni tasdiqlashda xatolik yuz berdi",
-        "couldNotFindSession": "Seans topilmadi",
-        "couldNotUpdateSession": "Seansni yangilab bo‘lmadi",
-        "userNotFound": "Foydalanuvchi tizimda topilmadi",
-        "couldNotDetermineRedirect": "Passkey tasdiqlangandan keyin yo‘naltirishni aniqlab bo‘lmadi"
+        "couldNotRequestChallenge": "Kirish kaliti bilan kirishni boshlab bo‘lmadi. Qayta urinib ko‘ring.",
+        "couldNotVerifyPasskey": "Kirish kaliti qabul qilinmadi. Qayta urinib ko‘ring yoki parol bilan kiring.",
+        "noResponseReceived": "Qurilma javob bermadi. Qayta urinib ko‘ring yoki parol bilan kiring.",
+        "noRedirectProvided": "Siz kirdingiz, lekin ilovaga qaytara olmadik. Ilovani qayta oching.",
+        "couldNotRetrievePasskey": "Bu qurilmada kirish kaliti yo‘q. Parol bilan kiring.",
+        "verificationCancelled": "Bekor qilindi. Tayyor bo‘lganingizda tugmani qayta bosing.",
+        "verificationFailed": "Kirish kaliti qabul qilinmadi. Qayta urinib ko‘ring yoki parol bilan kiring.",
+        "couldNotFindSession": "Kirish seansi tugadi. Kirishni qaytadan boshlang.",
+        "couldNotUpdateSession": "Kirib bo‘lmadi. Bir daqiqadan keyin qayta urinib ko‘ring.",
+        "userNotFound": "Bu email bilan hisob yo‘q. Manzilni xatolarga tekshiring yoki hisob yarating.",
+        "couldNotDetermineRedirect": "Siz kirdingiz, lekin ilovaga qaytara olmadik. Ilovani qayta oching."
       }
     },
     "set": {
@@ -368,11 +368,11 @@
       "email": "Bu maydon to‘ldirilishi shart"
     },
     "errors": {
-      "couldNotCreateUser": "Foydalanuvchini yaratib bo‘lmadi",
-      "couldNotCreateSession": "Seansni yaratib bo‘lmadi",
-      "userNotFound": "Foydalanuvchi tizimda topilmadi",
-      "couldNotLinkIDP": "Provayderni foydalanuvchiga bog‘lab bo‘lmadi",
-      "couldNotRegisterUser": "Foydalanuvchini ro‘yxatdan o‘tkazib bo‘lmadi",
+      "couldNotCreateUser": "Hisob yaratib bo‘lmadi. Ehtimol, bu email allaqachon ro‘yxatdan o‘tgan — kirib ko‘ring.",
+      "couldNotCreateSession": "Hisob yaratildi. Email va parol bilan kiring.",
+      "userNotFound": "Hisob yaratilmoqda. Bir necha soniya kuting va kiring.",
+      "couldNotLinkIDP": "Hisob yaratildi, lekin xizmatni ulab bo‘lmadi. Email bilan kiring.",
+      "couldNotRegisterUser": "Hisob yaratib bo‘lmadi. Ehtimol, bu email allaqachon ro‘yxatdan o‘tgan — kirib ko‘ring.",
       "sessionMismatch": "Ro‘yxatdan o‘tish boshqa brauzerda boshlangan. Iltimos, identifikatsiya provayderingiz orqali qaytadan kiring."
     }
   },
@@ -420,20 +420,20 @@
       }
     },
     "errors": {
-      "couldNotResendEmail": "Xatni qayta yuborib bo‘lmadi",
-      "couldNotVerifyUser": "Foydalanuvchini tasdiqlab bo‘lmadi",
-      "couldNotVerifyInvite": "Taklifni tasdiqlab bo‘lmadi",
-      "couldNotVerifyEmail": "Elektron pochtani tasdiqlab bo‘lmadi",
-      "couldNotVerify": "Tasdiqlab bo‘lmadi",
-      "couldNotLoadUser": "Foydalanuvchini yuklab bo‘lmadi",
-      "couldNotLoadAuthenticators": "Mumkin bo‘lgan kirish usullarini yuklab bo‘lmadi",
-      "couldNotCreateSession": "Seansni yaratib bo‘lmadi",
-      "noHostFound": "Xost topilmadi",
-      "userAlreadyVerified": "Foydalanuvchi allaqachon tasdiqlangan!",
-      "couldNotResendInvite": "Taklifni qayta yuborib bo‘lmadi",
-      "inviteSendFailed": "Taklif xatini yuborib bo‘lmadi",
-      "emailSendFailed": "Tasdiqlash xatini yuborib bo‘lmadi",
-      "contextMissing": "Xatolik yuz berdi. Qaytadan urinib ko‘ring."
+      "couldNotResendEmail": "Xatni yuborib bo‘lmadi. Bir daqiqadan keyin urinib ko‘ring.",
+      "couldNotVerifyUser": "Kod noto‘g‘ri yoki eskirgan. Uni tekshiring yoki yangisini so‘rang.",
+      "couldNotVerifyInvite": "Kod noto‘g‘ri yoki eskirgan. Uni tekshiring yoki yangisini so‘rang.",
+      "couldNotVerifyEmail": "Kod noto‘g‘ri yoki eskirgan. Uni tekshiring yoki yangisini so‘rang.",
+      "couldNotVerify": "Kod noto‘g‘ri yoki eskirgan. Uni tekshiring yoki yangisini so‘rang.",
+      "couldNotLoadUser": "Hisob topilmadi. Kirishni qaytadan boshlang.",
+      "couldNotLoadAuthenticators": "Kirish vaqtincha ishlamayapti. Bir daqiqadan keyin urinib ko‘ring.",
+      "couldNotCreateSession": "Email tasdiqlandi. Email va parol bilan kiring.",
+      "noHostFound": "Kirish vaqtincha ishlamayapti. Bir daqiqadan keyin urinib ko‘ring.",
+      "userAlreadyVerified": "Email allaqachon tasdiqlangan. Shunchaki kiring.",
+      "couldNotResendInvite": "Taklifnomani yuborib bo‘lmadi. Bir daqiqadan keyin urinib ko‘ring.",
+      "inviteSendFailed": "Taklifnomani yuborib bo‘lmadi. Bir daqiqadan keyin urinib ko‘ring.",
+      "emailSendFailed": "Xatni yuborib bo‘lmadi. Bir daqiqadan keyin urinib ko‘ring.",
+      "contextMissing": "Nimadir noto‘g‘ri ketdi. Kirishni qaytadan boshlang."
     }
   },
   "authenticator": {
@@ -479,14 +479,14 @@
     }
   },
   "error": {
-    "noUserCode": "Foydalanuvchi kodi ko‘rsatilmagan!",
-    "noDeviceRequest": "Qurilma so‘rovi topilmadi.",
-    "unknownContext": "Foydalanuvchi konteksti aniqlanmadi. Avval foydalanuvchi nomini kiriting yoki loginName parametrini ko‘rsating.",
-    "sessionExpired": "Seans muddati tugadi yoki qayta tasdiqlash kerak. Iltimos, qaytadan kiring.",
-    "failedLoading": "Ma’lumotlarni yuklab bo‘lmadi. Qaytadan urinib ko‘ring.",
-    "tryagain": "Qaytadan urinib ko‘ring",
-    "couldNotContinueSession": "Seansni davom ettirib bo‘lmadi — foydalanuvchi ma’lumotlari yo‘q",
-    "couldNotClearSession": "Seansni tugatib bo‘lmadi. Qaytadan urinib ko‘ring.",
+    "noUserCode": "Qurilmangizda ko‘rsatilgan kodni kiriting.",
+    "noDeviceRequest": "Qurilma so‘rovi eskirdi. Qurilmada qaytadan boshlang.",
+    "unknownContext": "Qaysi hisob bilan davom etishni bilmaymiz. Kirishni qaytadan boshlang.",
+    "sessionExpired": "Xavfsizlik uchun seans tugatildi. Qaytadan kiring.",
+    "failedLoading": "Sahifa yuklanmadi. Internetni tekshiring va qayta urinib ko‘ring.",
+    "tryagain": "Qayta urinish",
+    "couldNotContinueSession": "Kirish seansi tugadi. Kirishni qaytadan boshlang.",
+    "couldNotClearSession": "Chiqib bo‘lmadi. Qayta urinib ko‘ring.",
     "sessionResolution": {
       "cookieMissing": "Davom etish uchun zarur brauzer seansi topilmadi. Kirishni qaytadan boshlang.",
       "cookieInvalid": "Brauzer seansingiz endi yaroqsiz. Kirishni qaytadan boshlang.",
@@ -495,8 +495,8 @@
       "lookupFailed": "Kirish seansingizni tekshirib bo‘lmadi. Qaytadan urinib ko‘ring.",
       "restart": "Kirishni qaytadan boshlash"
     },
-    "secondFactorRequired": "Yangi autentifikatsiya usulini sozlash uchun avval ikkinchi omilni tasdiqlang.",
-    "authenticatorNotAllowed": "Bu autentifikatsiya usuli tashkilotingiz uchun ruxsat etilmagan."
+    "secondFactorRequired": "Avval kirishni ikkinchi omil bilan tasdiqlang, keyin yangi kirish usulini qo‘shing.",
+    "authenticatorNotAllowed": "Bu kirish usuli tashkilotingiz uchun o‘chirilgan."
   },
   "tijorat": {
     "brand": {
@@ -653,6 +653,34 @@
         "security": "Xavfsizlik",
         "devices": "Qurilmalar"
       }
+    },
+    "verify": {
+      "sentTo": "Kodni <b>{email}</b> manziliga yubordik.",
+      "sentToAccount": "Kodni hisobingiz elektron pochtasiga yubordik.",
+      "spamHint": "Xat kelmadimi? «Spam» papkasini tekshiring.",
+      "submit": "Tasdiqlash",
+      "back": "Orqaga",
+      "resend": "Kodni qayta yuborish",
+      "resendIn": "{seconds} soniyadan keyin qayta yuborish",
+      "resent": "Yangi kod yuborildi."
+    },
+    "nextStep": {
+      "signInAgain": "Qaytadan kirish",
+      "openAccount": "Hisobimni ochish",
+      "signOut": "Chiqish"
+    },
+    "errors": {
+      "sessionLost": "Kirish seansi tugadi. Kirishni qaytadan boshlang.",
+      "wrongPassword": "Parol noto‘g‘ri. Klaviatura tilini va Caps Lock’ni tekshiring.",
+      "unsafeRedirect": "Ilova noto‘g‘ri qaytish manzilini yubordi. Ilovani qayta oching va u orqali kiring.",
+      "returnFailed": "Siz kirdingiz, lekin ilovaga qaytara olmadik. Ilovani qayta oching.",
+      "tryAgain": "Nimadir noto‘g‘ri ketdi. Bir daqiqadan keyin qayta urinib ko‘ring."
+    },
+    "recent": {
+      "title": "Tez kirish",
+      "continueAs": "{name} sifatida davom etish",
+      "needsPassword": "parolni kiriting",
+      "otherAccount": "yoki boshqa hisob"
     }
   }
 }

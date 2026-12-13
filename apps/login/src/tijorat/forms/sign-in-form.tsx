@@ -10,6 +10,8 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
+import type { RecentAccount } from "../recent/accounts";
+import { TijoratRecentAccounts } from "../recent/recent-accounts";
 import { TjButton, TjLinkButton } from "../ui/button";
 import { TjField } from "../ui/field";
 
@@ -24,6 +26,8 @@ type Props = {
   suffix?: string;
   submit: boolean;
   allowRegister: boolean;
+  /** Accounts this browser signed in with before (src/tijorat/recent). */
+  recentAccounts?: RecentAccount[];
 };
 
 /**
@@ -39,11 +43,12 @@ export function TijoratSignInForm({
   suffix,
   submit,
   allowRegister,
+  recentAccounts = [],
 }: Props) {
   const t = useTranslations("tijorat.signIn");
   const tLogin = useTranslations("loginname");
   const router = useRouter();
-  const { register, handleSubmit, getValues, setFocus, formState } = useForm<Inputs>({
+  const { register, handleSubmit, getValues, setValue, setFocus, formState } = useForm<Inputs>({
     mode: "onChange",
     defaultValues: { loginName: loginName ?? "", password: "" },
   });
@@ -130,8 +135,20 @@ export function TijoratSignInForm({
     loginLabel = tLogin("labels.usernameOrEmail");
   }
 
+  function signInAgainAs(name: string) {
+    setError("");
+    setValue("loginName", name, { shouldValidate: true });
+    setFocus("password");
+  }
+
   return (
     <>
+      <TijoratRecentAccounts
+        accounts={recentAccounts}
+        requestId={requestId}
+        onSignInAgain={signInAgainAs}
+        onError={setError}
+      />
       <form className="flex flex-col gap-4" onSubmit={handleSubmit(signIn)} noValidate>
         <TjField
           label={loginLabel}
@@ -140,7 +157,7 @@ export function TijoratSignInForm({
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
-          autoFocus={!loginName}
+          autoFocus={!loginName && !recentAccounts.length}
           placeholder={t("loginPlaceholder")}
           data-testid="username-text-input"
           {...register("loginName", { required: tLogin("required.loginName") })}
