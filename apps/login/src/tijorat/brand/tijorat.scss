@@ -138,3 +138,21 @@
 html.tj-font {
   font-family: var(--tj-font-core), var(--tj-font-extended), ui-sans-serif, system-ui, sans-serif;
 }
+
+// Tailwind's preflight gives buttons the default arrow; everything clickable gets the hand.
+.tj-root {
+  a[href],
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  [role="radio"],
+  [role="menuitem"],
+  summary,
+  select:not(:disabled),
+  label:has(> input[type="checkbox"]:not(:disabled)),
+  label:has(> input[type="radio"]:not(:disabled)),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    cursor: pointer;
+  }
+}

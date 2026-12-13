@@ -1,12 +1,11 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
+import { loadRecentAccounts } from "./accounts";
 
 vi.mock("server-only", () => ({}));
 const getAllSessions = vi.fn();
 const listSessions = vi.fn();
 vi.mock("@/lib/server/cookies", () => ({ getAllSessions: () => getAllSessions() }));
 vi.mock("@/lib/server/zitadel", () => ({ listSessions: (args: unknown) => listSessions(args) }));
-
-const { loadRecentAccounts } = await import("./accounts");
 
 const serviceConfig = { baseUrl: "https://id.example" } as never;
 const verified = { seconds: BigInt(1), nanos: 0 };

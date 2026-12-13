@@ -6,6 +6,8 @@ import { UserAvatar } from "@/components/user-avatar";
 import { getServiceConfig } from "@/lib/server/service-url";
 import { loadMostRecentSession } from "@/lib/server/session";
 import { getBrandingSettings, getDefaultOrg, getLoginSettings } from "@/lib/server/zitadel";
+import { isTijoratBrand } from "@/tijorat/config"; // TIJORAT
+import { TijoratPasswordForm } from "@/tijorat/forms/password-form"; // TIJORAT
 import { Organization } from "@zitadel/proto/zitadel/org/v2/org_pb";
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
@@ -50,6 +52,8 @@ export default async function Page(props: { searchParams: Promise<Record<string 
     organization: organization ?? sessionFactors?.factors?.user?.organizationId ?? defaultOrganization,
   });
 
+  const PasswordFormView = isTijoratBrand() ? TijoratPasswordForm : PasswordForm; // TIJORAT
+
   return (
     <DynamicTheme branding={branding}>
       <div className="flex flex-col space-y-4">
@@ -86,7 +90,7 @@ export default async function Page(props: { searchParams: Promise<Record<string 
         )}
 
         {loginName && (
-          <PasswordForm
+          <PasswordFormView
             loginName={loginName}
             requestId={requestId}
             organization={organization} // stick to "organization" as we still want to do user discovery based on the searchParams not the default organization, later the organization is determined by the found user

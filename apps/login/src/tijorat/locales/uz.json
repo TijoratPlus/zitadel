@@ -523,9 +523,8 @@
       "submit": "Kirish",
       "noAccount": "Hisobingiz yo‘qmi?",
       "createAccount": "Hisob yaratish",
-      "resetSent": "Agar bunday hisob mavjud bo‘lsa, elektron pochtaga parolni tiklash havolasini yubordik.",
-      "forgotNeedsLogin": "Parolni tiklash uchun email yoki loginni kiriting.",
-      "wrongCredentials": "Email yoki parol noto‘g‘ri."
+      "continue": "Davom etish",
+      "otherAccount": "Boshqa hisobga kirish"
     },
     "signUp": {
       "submit": "Hisob yaratish",
@@ -652,6 +651,13 @@
         "profile": "Profil",
         "security": "Xavfsizlik",
         "devices": "Qurilmalar"
+      },
+      "menu": {
+        "label": "Hisob menyusi",
+        "switchTo": "Hisobni almashtirish",
+        "needsPassword": "Qaytadan kirish kerak",
+        "otherAccount": "Boshqa hisobga kirish",
+        "signOut": "Chiqish"
       }
     },
     "verify": {

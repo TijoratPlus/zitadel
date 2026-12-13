@@ -1,4 +1,4 @@
-import { Cookie, getMostRecentSessionCookie } from "@/lib/server/cookies";
+import { Cookie, getMostRecentSessionCookie, getSessionCookieById } from "@/lib/server/cookies";
 import { getServiceConfig } from "@/lib/server/service-url";
 import { hasVerifiedPrimaryFactor } from "@/lib/server/session";
 import { createServerTransport, getSession, ServiceConfig } from "@/lib/server/zitadel";
@@ -6,6 +6,7 @@ import { createSessionServiceClient, createUserServiceClient } from "@zitadel/cl
 import { Session } from "@zitadel/proto/zitadel/session/v2/session_pb";
 import { headers } from "next/headers";
 import "server-only";
+import { readSelection, selectionWins } from "../recent/selection";
 
 export type AccountContext = {
   serviceConfig: ServiceConfig;
@@ -15,25 +16,39 @@ export type AccountContext = {
 };
 
 /**
- * The signed-in user of the account page: the most recent session in the signed `sessions`
- * cookie, checked with ZITADEL (GetSession with its token) and required to carry a verified
- * primary factor. An identify-only or expired session gives undefined.
+ * The signed-in user of the account page: the account picked last ("Continue as …", the account
+ * switcher; src/tijorat/recent/selection.ts), else the most recent session in the signed
+ * `sessions` cookie. The session is checked with ZITADEL (GetSession with its token) and must carry
+ * a verified primary factor; if the picked one does not, the most recent one is tried. An
+ * identify-only or expired session gives undefined.
  */
 export async function loadAccountContext(): Promise<AccountContext | undefined> {
   const { serviceConfig } = getServiceConfig(await headers());
-  const cookie = await getMostRecentSessionCookie();
-  if (!cookie) {
+  const mostRecent = await getMostRecentSessionCookie();
+  if (!mostRecent) {
     return undefined;
   }
-  const response = await getSession({ serviceConfig, sessionId: cookie.id, sessionToken: cookie.token }).catch(
-    () => undefined,
-  );
-  const session = response?.session;
-  const userId = session?.factors?.user?.id;
-  if (!session || !userId || !hasVerifiedPrimaryFactor(session).valid) {
-    return undefined;
+  const selection = await readSelection();
+  const candidates: Cookie[] = [];
+  if (selection && selection.sessionId !== mostRecent.id && selectionWins(selection, mostRecent.changeTs)) {
+    const picked = await getSessionCookieById({ sessionId: selection.sessionId }).catch(() => undefined);
+    if (picked) {
+      candidates.push(picked);
+    }
   }
-  return { serviceConfig, cookie, session, userId };
+  candidates.push(mostRecent);
+
+  for (const cookie of candidates) {
+    const response = await getSession({ serviceConfig, sessionId: cookie.id, sessionToken: cookie.token }).catch(
+      () => undefined,
+    );
+    const session = response?.session;
+    const userId = session?.factors?.user?.id;
+    if (session && userId && hasVerifiedPrimaryFactor(session).valid) {
+      return { serviceConfig, cookie, session, userId };
+    }
+  }
+  return undefined;
 }
 
 /**

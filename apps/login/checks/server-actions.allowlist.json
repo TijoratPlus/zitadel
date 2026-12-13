@@ -75,8 +75,8 @@
     "continueAfterPasskeyOffer"
   ],
   "src/lib/actions/tijorat-sign-in.ts": [
-    "signInWithPassword",
-    "requestPasswordReset"
+    "continueAsAccount",
+    "switchAccount"
   ],
   "src/lib/actions/u2f.ts": [
     "addU2F",

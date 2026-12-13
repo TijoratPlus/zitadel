@@ -1,7 +1,7 @@
 "use client";
 
 import { Spinner } from "@/components/spinner";
-import { continueWithSession } from "@/lib/actions/session";
+import { continueAsAccount } from "@/lib/actions/tijorat-sign-in";
 import { handleServerActionResponse } from "@/lib/client-utils";
 import { useSettledAction } from "@/lib/settled-action";
 import { useTranslations } from "next-intl";
@@ -19,15 +19,16 @@ function initials(account: RecentAccount): string {
 type Props = {
   accounts: RecentAccount[];
   requestId?: string;
-  /** An account whose session ended: the form is filled with its login name and asks for the password. */
+  /** An account that needs its password again: the form continues with its login name. */
   onSignInAgain: (loginName: string) => void;
   onError: (message: string) => void;
 };
 
 /**
  * "Continue as …" above the sign-in form. An account with a live session finishes the sign-in in
- * one click through upstream's continueWithSession (which checks the session against the signed
- * cookie); an ended one fills the form so only the password is left to type.
+ * one click (continueAsAccount: upstream's continueWithSession, which checks the session against
+ * the signed cookie, and the account becomes the current one for "My account"). Any other account
+ * goes straight on to its password step.
  */
 export function TijoratRecentAccounts({ accounts, requestId, onSignInAgain, onError }: Props) {
   const t = useTranslations("tijorat.recent");
@@ -52,7 +53,7 @@ export function TijoratRecentAccounts({ accounts, requestId, onSignInAgain, onEr
     pending.current = true;
     setBusy(account.sessionId);
     try {
-      const response = await runAction(() => continueWithSession({ sessionId: account.sessionId, requestId }));
+      const response = await runAction(() => continueAsAccount({ sessionId: account.sessionId, requestId }));
       // the session ended in the meantime: fall back to the password instead of showing an error
       if (!response || ("error" in response && response.error)) {
         onSignInAgain(account.loginName);

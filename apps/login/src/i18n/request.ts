@@ -2,7 +2,7 @@ import { LANGS, LANGUAGE_COOKIE_NAME, LANGUAGE_HEADER_NAME } from "@/lib/i18n";
 import { mergeMessages } from "@/lib/server/merge-messages";
 import { getServiceConfig } from "@/lib/server/service-url";
 import { getAllowedLanguages, getHostedLoginTranslation } from "@/lib/server/zitadel";
-import { tijoratAllowedLanguages } from "@/tijorat/i18n"; // TIJORAT
+import { tijoratAllowedLanguages, tijoratLocale } from "@/tijorat/i18n"; // TIJORAT
 import { getTijoratMessages } from "@/tijorat/locales"; // TIJORAT
 import { JsonObject } from "@zitadel/client";
 import { getRequestConfig } from "next-intl/server";
@@ -52,6 +52,7 @@ export default getRequestConfig(async () => {
       locale = defaultLanguage;
     }
   }
+  locale = tijoratLocale(locale, languageCookie?.value, allowedLanguages); // TIJORAT: Russian unless chosen
 
   const i18nOrganization = _headers.get("x-zitadel-i18n-organization") || ""; // You may need to set this header in middleware
 

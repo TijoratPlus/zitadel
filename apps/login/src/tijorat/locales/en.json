@@ -123,9 +123,8 @@
       "submit": "Sign in",
       "noAccount": "No account yet?",
       "createAccount": "Create account",
-      "resetSent": "If the account exists, we have emailed you a link to reset the password.",
-      "forgotNeedsLogin": "Enter your email or username to reset the password.",
-      "wrongCredentials": "Incorrect email or password."
+      "continue": "Continue",
+      "otherAccount": "Use another account"
     },
     "signUp": {
       "submit": "Create account",
@@ -252,6 +251,13 @@
         "profile": "Profile",
         "security": "Security",
         "devices": "Devices"
+      },
+      "menu": {
+        "label": "Account menu",
+        "switchTo": "Switch account",
+        "needsPassword": "Sign in again",
+        "otherAccount": "Sign in with another account",
+        "signOut": "Sign out"
       }
     },
     "verify": {

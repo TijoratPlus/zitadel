@@ -8,12 +8,14 @@ import { QRCodeSVG } from "qrcode.react";
 import { createContext, ReactNode, useCallback, useContext, useEffect, useState } from "react";
 import { TijoratWordmark } from "../../brand/wordmark";
 import { TIJORAT_LANGS } from "../../i18n";
+import type { RecentAccount } from "../../recent/accounts";
 import { TjButton, TjLinkButton } from "../../ui/button";
 import { TjField } from "../../ui/field";
 import { LanguagePills } from "../../ui/language-pills";
 import { AccountData } from "../data";
 import { ActionResult } from "../errors";
 import { createCredential, getAssertion } from "../webauthn";
+import { AccountMenu, initials, useSignOut } from "./account-menu";
 import { AccountCard, AccountRow, Badge, Notice } from "./primitives";
 
 // ---- running actions with re-authentication --------------------------------------------------
@@ -802,8 +804,8 @@ function SessionsSection({ data }: { data: AccountData }) {
   const t = useTranslations("tijorat.account");
   const locale = useLocale();
   const run = useRun();
-  const router = useRouter();
   const [busy, setBusy] = useState(false);
+  const { signOut, signingOut } = useSignOut();
   const feedback = useFeedback();
   const others = data.sessions.filter((s) => !s.current).length;
 
@@ -817,12 +819,6 @@ function SessionsSection({ data }: { data: AccountData }) {
     } else {
       feedback.fail(result.error);
     }
-  }
-
-  async function signOut() {
-    setBusy(true);
-    await actions.signOut();
-    router.push("/loginname");
   }
 
   const format = (iso?: string) =>
@@ -865,7 +861,7 @@ function SessionsSection({ data }: { data: AccountData }) {
           block={false}
           className="w-full sm:w-auto"
           onClick={signOut}
-          disabled={busy}
+          disabled={busy || signingOut}
           data-testid="sign-out"
         >
           {t("sessions.signOut")}
@@ -958,11 +954,6 @@ function useTab(): [Tab, (tab: Tab) => void] {
     window.scrollTo({ top: 0 });
   }, []);
   return [tab, select];
-}
-
-function initials(name: string): string {
-  const parts = name.split(/[\s@.]+/).filter(Boolean);
-  return ((parts[0]?.[0] ?? "") + (parts[1]?.[0] ?? "")).toUpperCase() || "?";
 }
 
 function UserCard({ name, email }: { name: string; email: string }) {
@@ -1058,7 +1049,7 @@ function TabList({
   );
 }
 
-function Header() {
+function Header({ name, email, otherAccounts }: { name: string; email: string; otherAccounts: RecentAccount[] }) {
   return (
     <header className="sticky top-0 z-20 border-b border-[var(--tj-hairline)] bg-[var(--tj-surface)]/90 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 px-4 sm:h-16 sm:gap-3">
@@ -1068,9 +1059,34 @@ function Header() {
           <div className="hidden sm:block">
             <ThemeSwitch />
           </div>
+          <AccountMenu name={name} email={email} otherAccounts={otherAccounts} />
         </div>
       </div>
     </header>
+  );
+}
+
+/** "Sign out" under the tabs on wide screens, where the header menu is easy to miss. */
+function SideSignOut() {
+  const t = useTranslations("tijorat.account.menu");
+  const { signOut, signingOut } = useSignOut();
+  return (
+    <button
+      type="button"
+      onClick={signOut}
+      disabled={signingOut}
+      className="flex h-11 items-center gap-3 rounded-xl px-3 text-left text-[14.5px] font-medium text-[var(--tj-error-ink)] transition-colors hover:bg-[var(--tj-surface)] disabled:opacity-60"
+      data-testid="side-sign-out"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-5" aria-hidden="true">
+        <path
+          d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+      {t("signOut")}
+    </button>
   );
 }
 
@@ -1091,7 +1107,7 @@ function Panel({ id, tab, children }: { id: Tab; tab: Tab; children: ReactNode }
 }
 
 /** Tijorat+ "My account": profile, sign-in security and devices on tabs, in the brand layout. */
-export function AccountPage({ data }: { data: AccountData }) {
+export function AccountPage({ data, otherAccounts = [] }: { data: AccountData; otherAccounts?: RecentAccount[] }) {
   const t = useTranslations("tijorat.account");
   const { run, dialog } = useRunner(t, data);
   const [tab, setTab] = useTab();
@@ -1102,12 +1118,15 @@ export function AccountPage({ data }: { data: AccountData }) {
   return (
     <RunnerContext.Provider value={run}>
       <div className="min-h-dvh bg-[var(--tj-bg)]">
-        <Header />
+        <Header name={name} email={data.user.email} otherAccounts={otherAccounts} />
         <div className="mx-auto flex max-w-5xl gap-8 px-4 pt-5 pb-28 sm:pt-8 lg:pb-12">
           <aside className="hidden w-60 shrink-0 lg:block">
             <div className="sticky top-24 flex flex-col gap-6">
               <UserCard name={name} email={data.user.email} />
               <TabList tab={tab} onSelect={setTab} attention={attention} variant="side" />
+              <div className="border-t border-[var(--tj-hairline)] pt-3">
+                <SideSignOut />
+              </div>
             </div>
           </aside>
           <main className="min-w-0 flex-1 lg:max-w-2xl">

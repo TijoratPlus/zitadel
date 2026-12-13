@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { TIJORAT_LANGS, tijoratAllowedLanguages } from "./i18n";
+import { TIJORAT_LANGS, tijoratAllowedLanguages, tijoratLocale } from "./i18n";
 
 describe("Tijorat+ languages", () => {
   afterEach(() => {
@@ -27,5 +27,14 @@ describe("Tijorat+ languages", () => {
     vi.stubEnv("NEXT_PUBLIC_TIJORAT_BRAND", "true");
     expect(tijoratAllowedLanguages(["en", "de"])).toEqual(["ru", "tg", "uz", "en"]);
     expect(tijoratAllowedLanguages([{ name: "English", code: "en" }])).toEqual(TIJORAT_LANGS);
+  });
+
+  test("Russian unless the switcher chose another language", () => {
+    const allowed = ["ru", "tg", "uz", "en"];
+    expect(tijoratLocale("en", undefined, allowed)).toBe("en");
+    vi.stubEnv("NEXT_PUBLIC_TIJORAT_BRAND", "true");
+    expect(tijoratLocale("en", undefined, allowed)).toBe("ru");
+    expect(tijoratLocale("en", "tg", allowed)).toBe("tg");
+    expect(tijoratLocale("de", "de", allowed)).toBe("ru");
   });
 });

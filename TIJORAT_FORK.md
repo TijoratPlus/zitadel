@@ -31,8 +31,9 @@ Go-бэкенд (core) не меняется, поэтому core использ
 | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | `apps/login/checks/server-actions.allowlist.json` | Server Actions форка из `src/lib/actions/tijorat-*.ts` (иначе `next build` падает)                    |
 | `apps/login/src/app/(login)/layout.tsx`           | При бренде отдаёт `TijoratRootLayout` (весь экран, Inter); favicon Tijorat+                           |
-| `apps/login/src/app/(login)/loginname/page.tsx`   | Вместо `UsernameForm` — `TijoratSignInForm` (логин и пароль на одном экране, «Продолжить как …»)      |
+| `apps/login/src/app/(login)/loginname/page.tsx`   | Вместо `UsernameForm` — `TijoratSignInForm` (шаг 1: email, «Продолжить как …»)                        |
 | `apps/login/src/app/(login)/logout/done/page.tsx` | После выхода — кнопка «Войти снова» (`TijoratNextStep`)                                               |
+| `apps/login/src/app/(login)/password/page.tsx`    | Вместо `PasswordForm` — `TijoratPasswordForm` (шаг 2: пароль, «Забыли пароль?»)                       |
 | `apps/login/src/app/(login)/register/page.tsx`    | Вместо `RegisterForm` — `TijoratSignUpForm` (сразу пароль, без выбора метода)                         |
 | `apps/login/src/app/(login)/signedin/page.tsx`    | Без приложения для возврата — кнопки «Мой аккаунт» и «Выйти» (`TijoratNextStep`)                      |
 | `apps/login/src/app/(login)/verify/page.tsx`      | Вместо `VerifyForm` — `TijoratVerifyForm` (код, таймер повторной отправки)                            |
@@ -40,7 +41,7 @@ Go-бэкенд (core) не меняется, поэтому core использ
 | `apps/login/src/components/dynamic-theme.tsx`     | Отдаёт разметку страниц `TijoratTheme` (бренд-панель, форма, языки)                                   |
 | `apps/login/src/components/input.tsx`             | При бренде — `TijoratTextInput`: поле кода, показ пароля (кроме полей с суффиксом)                    |
 | `apps/login/src/helpers/colors.ts`                | Палитра Tijorat+ вместо стандартных цветов ZITADEL (`withTijoratColors`)                              |
-| `apps/login/src/i18n/request.ts`                  | Языки форка (`tijoratAllowedLanguages`) и тексты Tijorat+ (`getTijoratMessages`)                      |
+| `apps/login/src/i18n/request.ts`                  | Языки форка, тексты Tijorat+ (`getTijoratMessages`); русский, если язык не выбран (`tijoratLocale`)   |
 | `apps/login/src/lib/actions/password.ts`          | После входа по паролю предлагает passkey (`getPasskeyOfferRedirect`)                                  |
 | `apps/login/src/lib/actions/register.ts`          | После регистрации предлагает passkey; сохраняет язык login как язык пользователя                      |
 | `apps/login/src/lib/i18n.ts`                      | `LANGS` = en, ru, tg, uz при бренде (`TIJORAT_LANGS`)                                                 |
@@ -75,16 +76,24 @@ Go-бэкенд (core) не меняется, поэтому core использ
   standalone-сервер login не раздаёт `public/` под base path. Логотипы, загруженные в Branding
   Settings, имеют приоритет над встроенным.
 
-- **Вход на одном экране** (`src/tijorat/forms/sign-in-form.tsx`): email/логин и пароль сразу, ссылка
-  «Забыли пароль?», заметная кнопка «Создать аккаунт».
-  - Action `signInWithPassword` сначала вызывает штатный `sendLoginname`, который решает, куда вести
-    пользователя: IdP, только passkey, приглашение, регистрация или ложный шаг пароля для неизвестных.
-  - Пароль проверяется сразу (`sendPassword`), только когда этот шаг ведёт на ввод пароля. Поэтому MFA,
-    смена пароля, подтверждение email, защита от перебора и подсказка passkey работают как раньше.
+- **Вход в два шага**, как у Google:
+  1. `/loginname` (`src/tijorat/forms/sign-in-form.tsx`): только email или логин, «Продолжить как …» и
+     заметная кнопка «Создать аккаунт». Куда вести дальше (пароль, passkey, IdP, приглашение,
+     регистрация), решает штатный `sendLoginname`.
+  2. `/password` (`src/tijorat/forms/password-form.tsx`): пароль с показом, «Забыли пароль?» и «Войти в
+     другой аккаунт». Аккаунт здесь уже известен, поэтому сброс пароля доступен сразу. Проверка — штатный
+     `sendPassword`, так что MFA, смена пароля, подтверждение email, блокировка после попыток и
+     подсказка passkey работают как в upstream.
+
+  Раньше email и пароль были на одном экране, и «Забыли пароль?» не работал, пока не введён email.
+
 - **Регистрация на одном экране** (`src/tijorat/forms/sign-up-form.tsx`): имя, фамилия, email, пароль
   и повтор, требования к паролю, согласие с условиями.
   - Выбора «Passkey / Пароль» нет. Passkey предлагается сразу после регистрации.
 - **Языки:** только English, Русский, Тоҷикӣ, O‘zbekcha (латиница).
+  - По умолчанию русский: язык браузера и язык инстанса не учитываются, пока человек сам не выберет
+    другой в переключателе (cookie `NEXT_LOCALE`). Поэтому новые аккаунты получают русский как
+    `preferredLanguage`, и письма им приходят на русском.
   - Полные переводы tg/uz лежат в `src/tijorat/locales/{tg,uz}.json`.
   - ZITADEL core этих языков не знает, поэтому при бренде список языков login не фильтруется по
     настройкам инстанса.
@@ -126,6 +135,11 @@ Go-бэкенд (core) не меняется, поэтому core использ
     (`prompt=login`, `max_age`, другая организация), и один клик обошёл бы это требование.
   - Закончившаяся сессия тоже подставляет логин и ставит курсор в пароль.
   - Показываются только аккаунты организации из запроса, если она задана.
+  - Выбранный аккаунт становится текущим для «Моего аккаунта» (cookie `tj-account`,
+    `src/tijorat/recent/selection.ts`). Upstream считает текущей сессию с последним изменением, и без этого
+    переключиться обратно на старый аккаунт было нельзя. Выбор действует, пока не изменится какая-то
+    сессия (новый вход, проверка пароля, второй фактор). Cookie хранит только id сессии; сама сессия
+    всегда берётся из подписанного cookie `sessions` и проверяется в ZITADEL.
   - Блок не показывается, если приложение передало `login_hint`.
   - Входа по passkey без логина (discoverable credentials) нет: login ZITADEL всегда сначала ищет
     пользователя по логину.
@@ -239,6 +253,11 @@ Administrators. Токен передаётся только через пере
 - Смена email или телефона, удаление passkey и 2FA, выход на других устройствах требуют фактора,
   подтверждённого не позже 10 минут назад; иначе страница просит пароль или passkey. Смена пароля
   проверяет текущий пароль.
+
+- **Меню аккаунта** в шапке (аватар, `ui/account-menu.tsx`): кто вошёл, другие аккаунты этого браузера
+  (переключение одним нажатием, для закончившихся — сразу шаг пароля), «Войти в другой аккаунт» и
+  «Выйти». На широком экране «Выйти» есть ещё и под вкладками; во вкладке «Устройства» кнопка осталась.
+- Всё кликабельное в бренде показывает курсор-указатель (`tijorat.scss`; preflight Tailwind его убирает).
 
 Чтобы пользователи попадали сюда вместо консоли:
 

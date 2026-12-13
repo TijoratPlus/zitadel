@@ -128,9 +128,8 @@
       "submit": "Войти",
       "noAccount": "Нет аккаунта?",
       "createAccount": "Создать аккаунт",
-      "resetSent": "Если такой аккаунт есть, мы отправили на email ссылку для смены пароля.",
-      "forgotNeedsLogin": "Введите email или логин, чтобы восстановить пароль.",
-      "wrongCredentials": "Неверный email или пароль."
+      "continue": "Продолжить",
+      "otherAccount": "Войти в другой аккаунт"
     },
     "signUp": {
       "submit": "Создать аккаунт",
@@ -257,6 +256,13 @@
         "profile": "Профиль",
         "security": "Безопасность",
         "devices": "Устройства"
+      },
+      "menu": {
+        "label": "Меню аккаунта",
+        "switchTo": "Сменить аккаунт",
+        "needsPassword": "Нужно войти снова",
+        "otherAccount": "Войти в другой аккаунт",
+        "signOut": "Выйти"
       }
     },
     "verify": {

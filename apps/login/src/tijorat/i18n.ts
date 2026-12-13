@@ -25,3 +25,19 @@ export function tijoratAllowedLanguages<T extends string | Lang>(backendAllowed:
   const byCode = typeof backendAllowed[0] === "string" || backendAllowed.length === 0;
   return (byCode ? TIJORAT_LANGS.map((l) => l.code) : TIJORAT_LANGS) as T[];
 }
+
+/** The language of anyone who has not picked one in the switcher: Russian, whatever the browser says. */
+export const TIJORAT_DEFAULT_LANGUAGE = "ru";
+
+/**
+ * The login language with the Tijorat+ brand: the switcher's choice (NEXT_LOCALE cookie) when it is
+ * one of ours, otherwise Russian. Upstream follows Accept-Language and then the instance default
+ * (English), so most people got English and new accounts were created with English as their
+ * language (emails included).
+ */
+export function tijoratLocale(upstreamLocale: string, cookieLocale: string | undefined, allowed: string[]): string {
+  if (!isTijoratBrand()) {
+    return upstreamLocale;
+  }
+  return cookieLocale && allowed.includes(cookieLocale) ? cookieLocale : TIJORAT_DEFAULT_LANGUAGE;
+}

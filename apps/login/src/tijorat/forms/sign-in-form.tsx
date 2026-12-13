@@ -1,21 +1,21 @@
 "use client";
 
-import { Alert, AlertType } from "@/components/alert";
+import { Alert } from "@/components/alert";
 import { Spinner } from "@/components/spinner";
 import { sendLoginname } from "@/lib/actions/loginname";
-import { requestPasswordReset, signInWithPassword } from "@/lib/actions/tijorat-sign-in";
 import { handleServerActionResponse } from "@/lib/client-utils";
+import { useSettledAction } from "@/lib/settled-action";
 import { LoginSettings } from "@zitadel/proto/zitadel/settings/v2/login_settings_pb";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import type { RecentAccount } from "../recent/accounts";
 import { TijoratRecentAccounts } from "../recent/recent-accounts";
-import { TjButton, TjLinkButton } from "../ui/button";
+import { TjButton } from "../ui/button";
 import { TjField } from "../ui/field";
 
-type Inputs = { loginName: string; password: string };
+type Inputs = { loginName: string };
 
 type Props = {
   loginName: string | undefined;
@@ -31,8 +31,11 @@ type Props = {
 };
 
 /**
- * Tijorat+ sign-in: login name and password on one screen, with a visible "Create account"
- * button. Replaces UsernameForm on /loginname (hook in src/app/(login)/loginname/page.tsx).
+ * Tijorat+ sign-in, step one: the email (or login name), "Continue as …" for accounts this browser
+ * knows, and a visible "Create account" button. Upstream's sendLoginname decides the next step
+ * (password, passkey, IdP, invite, registration), so the password and "Forgot password?" live on
+ * the password step, where the account is already known (src/tijorat/forms/password-form.tsx).
+ * Replaces UsernameForm on /loginname (hook in src/app/(login)/loginname/page.tsx).
  */
 export function TijoratSignInForm({
   loginName,
@@ -48,74 +51,44 @@ export function TijoratSignInForm({
   const t = useTranslations("tijorat.signIn");
   const tLogin = useTranslations("loginname");
   const router = useRouter();
-  const { register, handleSubmit, getValues, setValue, setFocus, formState } = useForm<Inputs>({
+  const runAction = useSettledAction();
+  const { register, handleSubmit, getValues, formState } = useForm<Inputs>({
     mode: "onChange",
-    defaultValues: { loginName: loginName ?? "", password: "" },
+    defaultValues: { loginName: loginName ?? "" },
   });
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [info, setInfo] = useState("");
+  const pending = useRef(false);
 
-  // A login hint with submit=true keeps the upstream behaviour: identify the user right away.
-  useEffect(() => {
-    if (submit && loginName) {
-      sendLoginname({ loginName, organization, defaultOrganization, requestId, suffix })
-        .then((res) => handleServerActionResponse(res, router, setError))
-        .catch(() => setError(tLogin("errors.internalError")));
+  async function identify(value: string) {
+    if (pending.current) {
+      return;
     }
-  }, [submit, loginName, organization, defaultOrganization, requestId, suffix, router, tLogin]);
-
-  useEffect(() => {
-    if (loginName) {
-      setFocus("password");
-    }
-  }, [loginName, setFocus]);
-
-  async function signIn(values: Inputs) {
+    pending.current = true;
     setError("");
-    setInfo("");
     setLoading(true);
     try {
-      const res = await signInWithPassword({
-        loginName: values.loginName.trim(),
-        password: values.password,
-        organization,
-        defaultOrganization,
-        requestId,
-        suffix,
-      });
+      const res = await runAction(() =>
+        sendLoginname({ loginName: value, organization, defaultOrganization, requestId, suffix }),
+      );
       handleServerActionResponse(res, router, setError);
     } catch {
       setError(tLogin("errors.internalError"));
     } finally {
+      pending.current = false;
       setLoading(false);
     }
   }
 
-  async function forgotPassword() {
-    setError("");
-    setInfo("");
-    const value = getValues("loginName").trim();
-    if (!value) {
-      setError(t("forgotNeedsLogin"));
-      setFocus("loginName");
-      return;
+  // A login hint with submit=true keeps the upstream behaviour: identify the user right away.
+  const hinted = useRef(false);
+  useEffect(() => {
+    if (submit && loginName && !hinted.current) {
+      hinted.current = true;
+      identify(loginName);
     }
-    setLoading(true);
-    try {
-      const res = await requestPasswordReset({ loginName: value, organization, defaultOrganization, requestId });
-      if (res.error) {
-        setError(res.error);
-      } else {
-        setInfo(t("resetSent"));
-      }
-    } catch {
-      setError(tLogin("errors.internalError"));
-    } finally {
-      setLoading(false);
-    }
-  }
+  });
 
   function goToRegister() {
     const params = new URLSearchParams();
@@ -135,47 +108,26 @@ export function TijoratSignInForm({
     loginLabel = tLogin("labels.usernameOrEmail");
   }
 
-  function signInAgainAs(name: string) {
-    setError("");
-    setValue("loginName", name, { shouldValidate: true });
-    setFocus("password");
-  }
-
   return (
     <>
-      <TijoratRecentAccounts
-        accounts={recentAccounts}
-        requestId={requestId}
-        onSignInAgain={signInAgainAs}
-        onError={setError}
-      />
-      <form className="flex flex-col gap-4" onSubmit={handleSubmit(signIn)} noValidate>
+      <TijoratRecentAccounts accounts={recentAccounts} requestId={requestId} onSignInAgain={identify} onError={setError} />
+      <form
+        className="flex flex-col gap-4"
+        onSubmit={handleSubmit((values) => identify(values.loginName.trim()))}
+        noValidate
+      >
         <TjField
           label={loginLabel}
           type="text"
+          inputMode="email"
           autoComplete="username"
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
-          autoFocus={!loginName && !recentAccounts.length}
+          autoFocus={!recentAccounts.length}
           placeholder={t("loginPlaceholder")}
           data-testid="username-text-input"
           {...register("loginName", { required: tLogin("required.loginName") })}
-        />
-        <TjField
-          label={t("passwordLabel")}
-          type="password"
-          revealable
-          autoComplete="current-password"
-          data-testid="password-text-input"
-          labelAside={
-            !loginSettings?.hidePasswordReset && (
-              <TjLinkButton className="text-[12.5px]" onClick={forgotPassword} disabled={loading} data-testid="reset-button">
-                {t("forgot")}
-              </TjLinkButton>
-            )
-          }
-          {...register("password", { required: true })}
         />
 
         {error && (
@@ -183,11 +135,10 @@ export function TijoratSignInForm({
             <Alert>{error}</Alert>
           </div>
         )}
-        {info && <Alert type={AlertType.INFO}>{info}</Alert>}
 
         <TjButton type="submit" className="mt-1" disabled={loading || !formState.isValid} data-testid="submit-button">
           {loading && <Spinner className="h-5 w-5" />}
-          {t("submit")}
+          {t("continue")}
         </TjButton>
       </form>
 
